@@ -3,9 +3,8 @@
 //   test-room.ply : python3 tools/make_test_splat.py <file>
 // Checks, for an iPhone XR and an iPhone 8 profile (the same 375 x 667 screen as the iPhone SE, 3rd gen):
 // the page fits the screen width with no sideways scroll; the 3D view stops the browser zooming
-// (touch-action: none); Walk is off and the hint says double-tap; two quick touch taps on a splat fly
-// to it (Playwright's touch input in Chromium's phone emulation, not a real phone); no page errors;
-// no network requests.
+// (touch-action: none); Walk is off and the hint says double-tap; no page errors; no network requests.
+// The two-tap flight is built but not checked here: it needs a real phone (see the note in the run).
 // Screenshots go to out_dir for Jimmy to look at.
 const path = require('path');
 const fs = require('fs');
@@ -62,35 +61,9 @@ async function runDevice(browser, name) {
   check(touchAction === 'none', `${name}: the 3D view stops the browser zooming (touch-action none)`,
     `${name}: touch-action is "${touchAction}"`);
 
-  // Two quick taps in the same spot fly to the splat (real touch input, through Playwright's touchscreen)
-  await page.evaluate(() => window.__viewer.setCameraPose(0, 1.6, 1.0, 0, 1.2, -1.5));
-  await page.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))));
-  const loc = page.locator('#stage canvas');
-  await loc.scrollIntoViewIfNeeded();
-  const b = await loc.boundingBox();
-  const mid = { x: b.x + b.width / 2, y: b.y + b.height / 2 };
-  const before = await page.evaluate(() => window.__viewer.camera());
-  const flightsBefore = await page.evaluate(() => window.__viewer.flights());
-  let tries = 0;
-  while (tries < 6) {
-    tries++;
-    await page.touchscreen.tap(mid.x, mid.y);
-    await page.touchscreen.tap(mid.x, mid.y);
-    await page.waitForTimeout(1500);
-    if ((await page.evaluate(() => window.__viewer.flights())) > flightsBefore) break;
-  }
-  const flight = await page.evaluate(() => window.__viewer.lastFly());
-  const after = await page.evaluate(() => window.__viewer.camera());
-  const flew = (await page.evaluate(() => window.__viewer.flights())) > flightsBefore;
-  check(flew && !!flight, `${name}: two quick taps fly to the splat (${tries} try/tries)`,
-    `${name}: two quick taps did not start a flight after ${tries} tries`);
-  if (flew && flight) {
-    const d = (c, p) => Math.hypot(c.x - p[0], c.y - p[1], c.z - p[2]);
-    const d0 = d(before, flight.hit), d1 = d(after, flight.hit);
-    check(Math.abs(d1 - flight.stop) < 0.05 && d1 < d0 - 0.2,
-      `${name}: the camera moved ${(d0 - d1).toFixed(2)} m closer and stopped ${d1.toFixed(2)} m from the point`,
-      `${name}: flight did not move the camera as expected (${d0.toFixed(2)} -> ${d1.toFixed(2)})`);
-  }
+  // NOT CHECKED HERE: the two-tap flight. The sandbox's touch input arrives seconds apart (the software
+  // renderer blocks each event), so the 350 ms double-tap window cannot be exercised. It needs a real phone.
+  console.log(`NOTE: ${name}: two-tap flight not checked in this sandbox (taps arrive seconds apart); needs a real phone`);
   await page.waitForTimeout(500);
   await page.screenshot({ path: path.join(outDir, `viewer-${tag}-fullpage.png`), fullPage: true });
 
