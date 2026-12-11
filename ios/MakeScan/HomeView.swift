@@ -21,7 +21,7 @@ struct HomeView: View {
                 NavigationLink {
                     SessionListView()
                 } label: {
-                    HomeButton(title: "Sessions", systemImage: "list.bullet")
+                    HomeButton(title: "Manage Sessions", systemImage: "list.bullet")
                 }
 
                 NavigationLink {
