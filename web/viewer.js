@@ -24,7 +24,7 @@
     boxes: [], boxObjs: new Map(), nextBox: 1,
     mode: 'orbit', keys: {}, layerTimer: null, layerRun: 0,
     counts: null,
-    fly: null, lastFly: null,                     // double-click flight (F.1)
+    fly: null, lastFly: null, flights: 0,         // double-click flight (F.1)
     lockTimer: null,                              // walk-mode pointer lock, held back for a double-click
   };
   const tick = () => new Promise((resolve) => setTimeout(resolve, 0));
@@ -463,6 +463,7 @@
     const q1 = new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().lookAt(to, hit, camera.up));
     state.fly = { t0: performance.now(), from, to, fromT: orbit.target.clone(), toT: hit.clone(), q0, q1 };
     state.lastFly = { hit: [hit.x, hit.y, hit.z], stop };
+    state.flights++;
   }
 
   // Smoothstep over FLY_S seconds, timed by the clock (not frames), so a slow renderer still arrives.
@@ -800,8 +801,7 @@
     },
     camera: () => ({ x: camera.position.x, y: camera.position.y, z: camera.position.z }),
     lastFly: () => state.lastFly,
-    // The splat under a screen point, or null. Used by the browser test to wait until picking is ready.
-    pickSplatAt: (x, y) => { const p = pickSplat(x, y); return p ? [p.x, p.y, p.z] : null; },
+    flights: () => state.flights,
     flying: () => !!state.fly,
     setCameraPose(x, y, z, lookX, lookY, lookZ) {
       camera.position.set(x, y, z);
