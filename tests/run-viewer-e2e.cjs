@@ -5,7 +5,8 @@
 // Checks: the splat loads from file://; orbit and walk draw pixels; no network requests
 // except file:, blob: and data:; session planes and the scale check; the desk box layers
 // (large 60000 within 1%, small 300); layers.json load and save; the layers zip; and
-// screenshots at 1280 x 800 for Jimmy.
+// screenshots at 1280 x 800 for Jimmy. F.1: W from orbit goes to walk, Escape leaves walk, and a
+// double-click on the splat flies to it (orbit and walk), stopping 1 m short with the eye height kept.
 const path = require('path');
 const fs = require('fs');
 const { execFileSync } = require('child_process');
@@ -27,6 +28,7 @@ const pass = (m) => console.log('PASS: ' + m);
 const fail = (m) => { console.error('FAIL: ' + m); failed++; };
 const check = (ok, good, bad) => (ok ? pass(good) : fail(bad));
 const within = (got, want, pct) => Math.abs(got - want) <= (want * pct) / 100;
+const distTo = (cam, p) => Math.hypot(cam.x - p[0], cam.y - p[1], cam.z - p[2]);
 
 (async () => {
   const browser = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
@@ -86,6 +88,58 @@ const within = (got, want, pct) => Math.abs(got - want) <= (want * pct) / 100;
   await page.screenshot({ path: path.join(outDir, 'viewer-walk-1280x800.png') });
   await page.click('#mode-orbit');
   check((await page.evaluate(() => window.__viewer.mode)) === 'orbit', 'back to orbit mode', 'orbit mode did not return');
+
+  // ---- 2b. F.1: W from orbit goes to walk, Escape leaves it, and double-click flies closer
+  await page.evaluate(() => window.__viewer.setCameraPose(0, 1.6, 2.5, 0, 1.2, 0));
+  await page.keyboard.down('w');
+  await page.keyboard.up('w');
+  const modeAfterW = await page.evaluate(() => window.__viewer.mode);
+  check(modeAfterW === 'walk', 'W from orbit switches to walk mode', `mode after W: ${modeAfterW}`);
+  await page.keyboard.press('Escape');
+  const modeAfterEsc = await page.evaluate(() => window.__viewer.mode);
+  check(modeAfterEsc === 'orbit', 'Escape leaves walk mode', `mode after Escape: ${modeAfterEsc}`);
+
+  // The canvas can sit below the fold, so scroll it into view before each double-click.
+  const canvasMid = async () => {
+    const loc = page.locator('#stage canvas');
+    await loc.scrollIntoViewIfNeeded();
+    const b = await loc.boundingBox();
+    return { x: b.x + b.width / 2, y: b.y + b.height / 2 };
+  };
+  await page.evaluate(() => window.__viewer.setCameraPose(0, 1.6, 1.0, 0, 1.2, -1.5));   // inside the room, facing the back wall
+  const orbitBefore = await page.evaluate(() => window.__viewer.camera());
+  const mid = await canvasMid();
+  await page.mouse.dblclick(mid.x, mid.y);
+  await page.waitForTimeout(1500);
+  const orbitFlight = await page.evaluate(() => window.__viewer.lastFly());
+  const orbitFlying = await page.evaluate(() => window.__viewer.flying());
+  check(!!orbitFlight && !orbitFlying, 'double-click on the splat flies to it (orbit)', `flight: ${JSON.stringify(orbitFlight)}, flying: ${orbitFlying}`);
+  if (orbitFlight) {
+    const orbitAfter = await page.evaluate(() => window.__viewer.camera());
+    const d0 = distTo(orbitBefore, orbitFlight.hit), d1 = distTo(orbitAfter, orbitFlight.hit);
+    check(Math.abs(d1 - orbitFlight.stop) < 0.05, `orbit: the camera ends ${d1.toFixed(2)} m from the point (${orbitFlight.stop.toFixed(2)} m short, as set)`,
+      `orbit: distance ${d1.toFixed(3)}, expected ${orbitFlight.stop}`);
+    check(d1 < d0 - 0.2, `orbit: the camera moved ${(d0 - d1).toFixed(2)} m closer`, `orbit: no move closer (${d0.toFixed(2)} -> ${d1.toFixed(2)})`);
+  }
+
+  await page.click('#mode-walk');
+  await page.evaluate(() => window.__viewer.setCameraPose(0, 1.6, 1.0, 0, 1.2, -1.5));
+  const walkBefore = await page.evaluate(() => window.__viewer.camera());
+  const walkMid = await canvasMid();
+  await page.mouse.dblclick(walkMid.x, walkMid.y);
+  await page.waitForTimeout(1500);
+  const walkFlight = await page.evaluate(() => window.__viewer.lastFly());
+  const walkAfter = await page.evaluate(() => window.__viewer.camera());
+  const walkFloor = await page.evaluate(() => window.__viewer.floorY);
+  check(!!walkFlight && Math.abs(walkAfter.y - (walkFloor + 1.6)) < 0.01,
+    `walk: the flight keeps the eye ${(walkAfter.y - walkFloor).toFixed(2)} m above the floor`,
+    `walk: eye ${(walkAfter.y - walkFloor).toFixed(2)} m, expected 1.6`);
+  if (walkFlight) {
+    const d0 = distTo(walkBefore, walkFlight.hit), d1 = distTo(walkAfter, walkFlight.hit);
+    check(d1 < d0 - 0.2, `walk: the camera moved ${(d0 - d1).toFixed(2)} m closer`, `walk: no move closer (${d0.toFixed(2)} -> ${d1.toFixed(2)})`);
+  }
+  await page.click('#mode-orbit');
+  check((await page.evaluate(() => window.__viewer.mode)) === 'orbit', 'back to orbit after the walk flight', 'orbit mode did not return');
 
   // ---- 3. session zip: planes, camera path and the scale check
   await page.setInputFiles('#session-file', sessionPath);
