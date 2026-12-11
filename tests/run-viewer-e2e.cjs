@@ -28,13 +28,15 @@ const pass = (m) => console.log('PASS: ' + m);
 const fail = (m) => { console.error('FAIL: ' + m); failed++; };
 const check = (ok, good, bad) => (ok ? pass(good) : fail(bad));
 const within = (got, want, pct) => Math.abs(got - want) <= (want * pct) / 100;
-// Wait until the splat under a screen point can be picked (the renderer may still be sorting).
+// Wait until the splat under a screen point can be picked. Spark reads its sorted splat list, which the
+// renderer builds in a worker: on a software GPU that can take a long time. Returns the seconds waited, or -1.
 const pickReady = async (page, m) => {
-  for (let i = 0; i < 60; i++) {
-    if (await page.evaluate(([x, y]) => window.__viewer.pickSplatAt(x, y), [m.x, m.y])) return true;
+  const t0 = Date.now();
+  while (Date.now() - t0 < 180000) {
+    if (await page.evaluate(([x, y]) => window.__viewer.pickSplatAt(x, y), [m.x, m.y])) return (Date.now() - t0) / 1000;
     await page.waitForTimeout(250);
   }
-  return false;
+  return -1;
 };
 const frames = (page) => page.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))));
 const distTo = (cam, p) => Math.hypot(cam.x - p[0], cam.y - p[1], cam.z - p[2]);
@@ -119,7 +121,8 @@ const distTo = (cam, p) => Math.hypot(cam.x - p[0], cam.y - p[1], cam.z - p[2]);
   await frames(page);
   const orbitBefore = await page.evaluate(() => window.__viewer.camera());
   const mid = await canvasMid();
-  check(await pickReady(page, mid), 'the splat at the centre of the view can be picked', 'the centre of the view never picked a splat');
+  const waitedOrbit = await pickReady(page, mid);
+  check(waitedOrbit >= 0, `the splat at the centre of the view can be picked (ready after ${waitedOrbit.toFixed(1)} s)`, 'the centre of the view never picked a splat within 3 min');
   await page.mouse.dblclick(mid.x, mid.y);
   await page.waitForTimeout(1500);
   const orbitFlight = await page.evaluate(() => window.__viewer.lastFly());
@@ -139,7 +142,8 @@ const distTo = (cam, p) => Math.hypot(cam.x - p[0], cam.y - p[1], cam.z - p[2]);
   await page.keyboard.up('w');
   const walkBefore = await page.evaluate(() => window.__viewer.camera());
   const walkMid = await canvasMid();
-  check(await pickReady(page, walkMid), 'walk: the splat at the centre of the view can be picked', 'walk: the centre of the view never picked a splat');
+  const waitedWalk = await pickReady(page, walkMid);
+  check(waitedWalk >= 0, `walk: the splat at the centre of the view can be picked (ready after ${waitedWalk.toFixed(1)} s)`, 'walk: the centre of the view never picked a splat within 3 min');
   await page.mouse.dblclick(walkMid.x, walkMid.y);
   await page.waitForTimeout(1500);
   const walkFlight = await page.evaluate(() => window.__viewer.lastFly());
