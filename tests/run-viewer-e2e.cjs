@@ -28,6 +28,15 @@ const pass = (m) => console.log('PASS: ' + m);
 const fail = (m) => { console.error('FAIL: ' + m); failed++; };
 const check = (ok, good, bad) => (ok ? pass(good) : fail(bad));
 const within = (got, want, pct) => Math.abs(got - want) <= (want * pct) / 100;
+// Wait until the splat under a screen point can be picked (the renderer may still be sorting).
+const pickReady = async (page, m) => {
+  for (let i = 0; i < 60; i++) {
+    if (await page.evaluate(([x, y]) => window.__viewer.pickSplatAt(x, y), [m.x, m.y])) return true;
+    await page.waitForTimeout(250);
+  }
+  return false;
+};
+const frames = (page) => page.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))));
 const distTo = (cam, p) => Math.hypot(cam.x - p[0], cam.y - p[1], cam.z - p[2]);
 
 (async () => {
@@ -107,8 +116,10 @@ const distTo = (cam, p) => Math.hypot(cam.x - p[0], cam.y - p[1], cam.z - p[2]);
     return { x: b.x + b.width / 2, y: b.y + b.height / 2 };
   };
   await page.evaluate(() => window.__viewer.setCameraPose(0, 1.6, 1.0, 0, 1.2, -1.5));   // inside the room, facing the back wall
+  await frames(page);
   const orbitBefore = await page.evaluate(() => window.__viewer.camera());
   const mid = await canvasMid();
+  check(await pickReady(page, mid), 'the splat at the centre of the view can be picked', 'the centre of the view never picked a splat');
   await page.mouse.dblclick(mid.x, mid.y);
   await page.waitForTimeout(1500);
   const orbitFlight = await page.evaluate(() => window.__viewer.lastFly());
@@ -123,9 +134,12 @@ const distTo = (cam, p) => Math.hypot(cam.x - p[0], cam.y - p[1], cam.z - p[2]);
   }
 
   await page.click('#mode-walk');
-  await page.evaluate(() => window.__viewer.setCameraPose(0, 1.6, 1.0, 0, 1.2, -1.5));
+  await page.keyboard.down('w');                      // walk a step first, as a user would
+  await page.waitForTimeout(400);
+  await page.keyboard.up('w');
   const walkBefore = await page.evaluate(() => window.__viewer.camera());
   const walkMid = await canvasMid();
+  check(await pickReady(page, walkMid), 'walk: the splat at the centre of the view can be picked', 'walk: the centre of the view never picked a splat');
   await page.mouse.dblclick(walkMid.x, walkMid.y);
   await page.waitForTimeout(1500);
   const walkFlight = await page.evaluate(() => window.__viewer.lastFly());
@@ -138,6 +152,7 @@ const distTo = (cam, p) => Math.hypot(cam.x - p[0], cam.y - p[1], cam.z - p[2]);
     const d0 = distTo(walkBefore, walkFlight.hit), d1 = distTo(walkAfter, walkFlight.hit);
     check(d1 < d0 - 0.2, `walk: the camera moved ${(d0 - d1).toFixed(2)} m closer`, `walk: no move closer (${d0.toFixed(2)} -> ${d1.toFixed(2)})`);
   }
+  await page.keyboard.press('Escape');   // leaves walk mode (and the pointer lock, if one is held)
   await page.click('#mode-orbit');
   check((await page.evaluate(() => window.__viewer.mode)) === 'orbit', 'back to orbit after the walk flight', 'orbit mode did not return');
 

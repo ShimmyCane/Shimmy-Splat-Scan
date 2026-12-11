@@ -25,6 +25,7 @@
     mode: 'orbit', keys: {}, layerTimer: null, layerRun: 0,
     counts: null,
     fly: null, lastFly: null,                     // double-click flight (F.1)
+    lockTimer: null,                              // walk-mode pointer lock, held back for a double-click
   };
   const tick = () => new Promise((resolve) => setTimeout(resolve, 0));
 
@@ -60,11 +61,17 @@
   const pointer = new PointerLockControls(camera, renderer.domElement);
   pointer.addEventListener('unlock', () => { if (state.mode === 'walk') setMode('orbit'); });
 
-  renderer.domElement.addEventListener('click', () => {
-    if (state.mode === 'walk' && !pointer.isLocked) pointer.lock();
+  // Walk mode: a single click locks the pointer after a short wait. A double-click must not lock it,
+  // because a locked pointer no longer reports where it is on the screen, so the flight would miss.
+  renderer.domElement.addEventListener('click', (e) => {
+    clearTimeout(state.lockTimer);
+    if (state.mode === 'walk' && !pointer.isLocked && e.detail === 1) {
+      state.lockTimer = setTimeout(() => { if (state.mode === 'walk') pointer.lock(); }, 250);
+    }
   });
   // F.1: double-click a splat to walk closer. Any press or wheel turn takes control back.
   renderer.domElement.addEventListener('dblclick', (e) => {
+    clearTimeout(state.lockTimer);
     if (pickAt(e.clientX, e.clientY)) return;          // a box: the box drag owns the pointer
     const hit = pickSplat(e.clientX, e.clientY);
     if (hit) startFly(hit);
@@ -411,6 +418,7 @@
   let drag = null;
 
   function setRayFromEvent(clientX, clientY) {
+    camera.updateMatrixWorld();          // the ray uses the camera's matrix, which only a rendered frame refreshes
     const rect = renderer.domElement.getBoundingClientRect();
     pointerNdc.set(
       ((clientX - rect.left) / rect.width) * 2 - 1,
@@ -792,6 +800,8 @@
     },
     camera: () => ({ x: camera.position.x, y: camera.position.y, z: camera.position.z }),
     lastFly: () => state.lastFly,
+    // The splat under a screen point, or null. Used by the browser test to wait until picking is ready.
+    pickSplatAt: (x, y) => { const p = pickSplat(x, y); return p ? [p.x, p.y, p.z] : null; },
     flying: () => !!state.fly,
     setCameraPose(x, y, z, lookX, lookY, lookZ) {
       camera.position.set(x, y, z);
