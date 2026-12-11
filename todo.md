@@ -1,6 +1,6 @@
 # Shimmy Splat Scan — To-do list (for the model that builds it)
 
-Written 2026-12-10 from the project review (`convo/convo v1.5.md`), updated for convo v1.6 and v1.7. Each task is self-contained: goal, inputs, files, numbered steps, a check that proves it works, and things not to do. Work top to bottom. Tick a task (`[x]`) only when its check has been **run** and passed.
+Written 2026-12-10 from the project review (`convo/convo v1.5.md`), updated for convo v1.6 and v1.7, and reviewed on 2026-12-11 after the repo graduated from ShimmyAI (`convo/convo v1.9.md`, `convo/convo v1.10.md`). Open work after Parts A to I is in **Part J** at the end. Each task is self-contained: goal, inputs, files, numbered steps, a check that proves it works, and things not to do. Work top to bottom. Tick a task (`[x]`) only when its check has been **run** and passed.
 
 ## Read this first
 
@@ -18,9 +18,9 @@ Written 2026-12-10 from the project review (`convo/convo v1.5.md`), updated for 
 - **No real captures in git.** Only synthetic data made by `tools/`. Add any new sample output folder to `.gitignore` if it lands inside the repo. Real sessions live outside the repo (for example `~/MakeScan/sessions/`).
 - **Swift can't be compiled in the sandbox.** It is compiled by the GitHub Actions iOS build (C1b). A green build means it compiles; device behaviour is unverified until Jimmy runs it after a sideload install. Give Jimmy a checklist to run.
 - **Don't claim accuracy.** No text may say measurements are accurate to ±1 inch until a tape-measure test has been done and recorded.
-- **Python tools** use only the standard library plus `numpy` and `Pillow` (already used), and call `ffmpeg` / `ffprobe` through `subprocess`.
+- **Python tools** use the standard library plus `numpy` and `Pillow`, and call `ffmpeg` / `ffprobe` through `subprocess`. The marker tools (`tools/markers/`) also need `opencv-contrib-python`. On Windows run Python as `python`, not `python3`.
 - **After each task:** run its check, update `ai/brief.md` (move items between Verified and Unverified), add a dated line to `lessons.md` if you learned something, tick the task here, and commit with a message that says what was checked.
-- Never edit an old convo file or the repo's root `readme.md`.
+- Never edit an old convo file; start a new version.
 - If a step is unclear or a check fails twice for a reason you can't fix, stop and write the problem as a question in a new convo version instead of guessing.
 
 ## Status
@@ -28,6 +28,9 @@ Written 2026-12-10 from the project review (`convo/convo v1.5.md`), updated for 
 - [x] **A0.** Review, spec, convo v1.5, this list, housekeeping (2026-12-10).
 - [x] **A0b.** v1.5 answers recorded in convo v1.6; spec and this list updated (2026-12-10).
 - [x] **A0c.** Windows-only build setup recorded in convo v1.7; Part C rewritten for cloud build and sideload (2026-12-10).
+- [x] **Built after the original plan (2026-12-10 to 12-11), tested on synthetic data only:** photo burst mode (spec 1.7, app 0.4.0 to 0.5.0), the page chrome (settings, notes, instructions), printed marker cards with walk alignment, splat cleanup (`tools/splat_cull.py`), research notes (`research/`), the processing overview (`processing/`).
+- [x] **Graduation (2026-12-11):** own repo; CI workflow moved in; `.gitignore` for `documents/`; renamed to Shimmy Splat Scan; Point cleanup dropdown on the intake page; graphical scale sheet and its use in the walk scale (convo v1.9, v1.10).
+- [ ] **Still open:** Part J below, and the Jimmy items in `ai/tracker.md`.
 
 ---
 
@@ -228,9 +231,9 @@ Done 2026-12-10. `node tests/run-session-e2e.cjs <session.zip> <out>` prints `RE
 
 ---
 
-## Part C — iPhone app (Claude writes, CI compiles, Jimmy sideloads) — separate PR
+## Part C — iPhone app (Claude writes, CI compiles, Jimmy sideloads)
 
-Do this part on its own branch and in its own pull request, not mixed with web work. It can run in parallel with parts A and B.
+Keep app changes in their own commits (and their own pull request when the work is large), not mixed with web work. The workflow `.github/workflows/ios-build.yml` is in this repo.
 
 **Build setup (convo v1.7):** Jimmy has a Windows PC and no Mac. A GitHub Actions macOS runner compiles the app; Jimmy installs the unsigned `.ipa` from Windows with Sideloadly and a free Apple ID. A green build means the code **compiles**; how it behaves on the phone is unverified until Jimmy runs it.
 
@@ -256,7 +259,7 @@ No `.xcodeproj` in git; CI generates it.
 
 **Check:** passes once C1b's workflow runs `xcodegen generate` without errors.
 
-### [x] C1b.  (CI green 2026-12-10, run 48658054398, about 2 minutes, artifact MakeScan-unsigned 137 KB) Build workflow — `.github/workflows/ios-build.yml` (repo root)
+### [x] C1b.  (CI green 2026-12-10 in ShimmyAI, run 48658054398, about 2 minutes, artifact MakeScan-unsigned 137 KB. The workflow was copied into this repo on 2026-12-11; its first run here is item J1) Build workflow — `.github/workflows/ios-build.yml` (repo root)
 
 Moved into this repo when the project graduated (2026-12-11); the paths below are from the repo root.
 
@@ -343,7 +346,7 @@ Numbered steps, plain words:
 
 ### [ ] C3. Live feedback (milestone 1b) — `ios/MakeScan/Feedback/*.swift`  (CI compile green on 2026-12-10, run 48675290363, no new warnings; Jimmy's walk check still open)
 
-**Goal:** the phone screen in `mockups/live-feedback.html`: feature points coloured by how many **different viewpoints** saw them, low-coverage markers, a mini path map, and warnings.
+**Goal:** the phone screen in `tools/app-screens.html`: feature points coloured by how many **different viewpoints** saw them, low-coverage markers, a mini path map, and warnings.
 
 **Important design point:** ARKit delivers 30–60 frames a second, so counting raw frames would make every point "green" in a quarter of a second. Count **view ticks** instead: a new view tick happens when the camera has moved ≥ 0.05 m or turned ≥ 5° since the last tick. On each tick, every point seen in that frame gets +1.
 
@@ -367,6 +370,8 @@ Written 2026-12-10: `FeatureTracker.swift` (view ticks at 5 cm or 5°, prune at 
 
 ### [ ] D1. Office capture and check
 
+Update 2026-12-11: a first real phone session already exists outside the repo (`documents/MakeScan/datasets/Office Cup/session-20261210-223741.zip`, app 0.5.0, a burst of 25 photos over 100 s). `tools/check_session.py` fails on it (item J3), and it has not been recorded in the brief or a convo. Treat D1 as open until a full video session is captured with the printed cards and the scale sheet (step 8).
+
 Steps for Jimmy (copy into the brief as a checklist):
 1. Lights on. Clear the floor path. Avoid filming bare white walls up close.
 2. Start recording standing still, wait for "Tracking OK".
@@ -376,6 +381,8 @@ Steps for Jimmy (copy into the brief as a checklist):
 6. Run `python tools/check_session.py <zip>`. One-time setup on Windows: install Python 3 from python.org, run `pip install numpy`, and install an ffmpeg build that includes `ffprobe`, with its `bin` folder on PATH. Paste the output into a new convo file.
 7. Open `web/index.html` in Chrome or Edge, load the session, choose keyframes, make the dataset. Note the keyframe count and time taken.
 
+8. For the first accuracy check, lay the printed scale sheet (`tools/markers/scale-sheet-letter.pdf`, printed at 100%, baseline tape-measured and written down) flat in the room, in view of the camera from several places, and put a few of the cards (`markers-letter.pdf`) on the floor. Then run `detect_cards.py` and `scale_check.py` (`tools/markers/README.md`).
+
 Claude then: read the output, record drift (distance between the first and last positions if Jimmy returned to the start), tracking quality and timings in the brief.
 
 ---
@@ -383,6 +390,8 @@ Claude then: read the output, record drift (distance between the first and last 
 ## Part E — pipeline proof with an existing trainer
 
 ### [ ] E1. Check Brush and write the steps — `docs/brush-proof.md`
+
+Status 2026-12-11: the guide is written. `documents/` (not in git) holds trained exports of two datasets ("Office Test" and "Living Rm Test", 2026-12-10, from the older depth dataset mode) which suggests Brush has been run. Nothing from that run is recorded in the brief. Ask Jimmy for the training time, the look of the splat and any doubled walls, then tick this.
 
 **Goal:** find out whether our dataset trains into a good splat **before** building our own viewer or trainer.
 
@@ -479,4 +488,38 @@ Notes for this part (2026-12-11):
 - Update `schematic.md` "Current state" and the decisions log.
 - Update `ai/brief.md` and `lessons.md`.
 - If a new file was added at the project level, mention it in the project `CLAUDE.md` layout line.
-- Commit on the working branch and push.
+- Commit on a branch and open a pull request to `main` (this repo has its own `main` since 2026-12-11).
+
+## Part J — open work after graduation (2026-12-11)
+
+Order: J1 and J2 first (they unblock the rest). Jimmy's own device checks are tracked in `ai/tracker.md` (T-013, T-014, T-017, T-020, T-022); not repeated here.
+
+### [ ] J1. First CI run from this repo
+Check that the `iOS build` workflow runs green after the push (Actions tab), that the artifact `MakeScan-unsigned` appears, and update `ios/SIDELOAD.md` if the steps differ. Decide whether to publish the .ipa to a GitHub Release for a permanent link (the artifact expires after 14 days; convo v1.10). **Check:** a green run URL recorded in `ai/tracker.md`.
+
+### [ ] J2. Turn on GitHub Pages and check the site
+Settings → Pages → `main` / root. Open every link on the live site: the entry page, instructions, intake, viewer, processing, and the GitHub-rendered docs. The browser pages must work from the site as they do from `file://` (the vendored viewer bundle and workers). **Check:** a short list of links tried, in a new convo or the tracker.
+
+### [ ] J3. `check_session.py` must read photo sessions
+The real session in `documents/` fails with "format is None": app 0.4.0 to 0.5.0 wrote `spec` instead of `format` in `session.json` (the web page already accepts both; the checker does not), and the checker expects a video, not `images/`. Make the checker accept both keys and `mode: photos`, check photo count against `poses.jsonl`, and add the real session's shape to the tests (a synthetic copy from `tools/make_test_photos.py`, never the real one). Also consider fixing `PhotoRecorder.swift` to write `format` (spec 1.7) in the next app version. **Check:** `python tools/check_session.py` passes a synthetic photo session with the `spec` key; `tests/` has it.
+
+### [ ] J4. Record the first real session
+Using J3's fixed checker, run it on the real 25-photo session, load it in `web/index.html`, and write down what was found (spacing, sharpness, tracking, point counts for each Point cleanup option) in a new convo. This answers T-002 and part of T-019 and T-020.
+
+### [ ] J5. Point cleanup default
+Compare the four Point cleanup options on the first real session (point counts, and whether Brush starts better with sparse points or without) and choose the default. Update spec 1.5 and the dropdown if it changes.
+
+### [ ] J6. Accuracy check with the scale sheet
+Print `tools/markers/scale-sheet-letter.pdf` at 100%, tape the 8 in baseline, capture with the sheet and cards in view (D1 step 8), and run `detect_cards.py` and `scale_check.py`. Record the print check, the sheet scale against the card-pair scale, and a tape comparison between two known points. Until this is done no size is called accurate (CLAUDE.md). **Check:** a convo with the numbers.
+
+### [ ] J7. Bring the scale correction into the normal flow
+`detect_cards.py`, `scale_check.py` and `align_walks.py` are Python command-line tools run by hand. Decide with Jimmy whether the intake page should run the correction (a JavaScript port or a local helper) or whether the Python step stays manual. Write the question in a new convo before building.
+
+### [ ] J8. Windows setup for the tools and tests
+Document in `docs/laptop-setup.md` the one-time installs for the PC: Python (as `python`), `pip install numpy pillow opencv-contrib-python`, ffmpeg and ffprobe on PATH, and Node with Playwright for the browser tests (`tests/run-*.cjs` need `playwright`, which was not installed when this list was reviewed, so the browser checks were not re-run on the PC). **Check:** every test command in CLAUDE.md runs on the PC, or its blocker is written down.
+
+### [ ] J9. Splat cleanup on a real splat
+Run `tools/splat_cull.py` on a real trained splat (E1) and check the thresholds. They were set on synthetic splats only.
+
+### [ ] J10. Refresh the brief and old status text
+`ai/brief.md` still has sections from 2026-12-10 that say "Swift app: not written" and mention PR #22. Rewrite its Current state and Verified/Unverified to match the repo today, and move the older dated blocks to the bottom or remove them. Same for the "Current state" in `schematic.md` if it disagrees.
