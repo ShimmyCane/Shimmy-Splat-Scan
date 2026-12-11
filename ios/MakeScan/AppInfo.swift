@@ -12,7 +12,7 @@ struct VersionEntry: Identifiable {
 
 // Keep `version` and `build` in step with MARKETING_VERSION and CURRENT_PROJECT_VERSION in project.yml.
 enum AppInfo {
-    static let version = "0.1.3"
+    static let version = "0.5.0"
     static let build = "5"
 
     static let versionLog: [VersionEntry] = [
