@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Shimmy Splat Scan — viewer</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Shimmy Splat Scan</h1>
+    <p class="sub">Runs on this computer. Nothing is uploaded, except notes you choose to send (Settings, lower right).</p>
+  </header>
+
+  <main>
+    <section class="panel">
+      <label class="drop" id="drop">
+        <input type="file" id="file" accept=".zip,application/zip">
+        <span>Choose a session .zip (or dataset .zip), or drop one here</span>
+      </label>
+      <label class="drop" id="folder-drop">
+        <input type="file" id="folder" webkitdirectory>
+        <span>Or choose a session folder</span>
+      </label>
+    </section>
+
+    <!-- Session mode: a phone session (session.json, capture.mp4, poses.jsonl ...) -->
+    <section class="panel" id="session" hidden>
+      <h2>Session</h2>
+      <dl>
+        <dt>Device</dt><dd id="sess-device">–</dd>
+        <dt>Started</dt><dd id="sess-started">–</dd>
+        <dt>Duration</dt><dd id="sess-duration">–</dd>
+        <dt>Frames</dt><dd id="sess-frames">–</dd>
+        <dt id="sess-video-label">Video</dt><dd id="sess-video">–</dd>
+        <dt>Tracking</dt><dd id="sess-tracking">–</dd>
+        <dt>Dropped frames</dt><dd id="sess-dropped">–</dd>
+      </dl>
+      <p class="warn" id="sess-warn" hidden></p>
+      <h2>Files</h2>
+      <p class="readiness" id="sess-ready">–</p>
+      <ul class="files" id="sess-files"></ul>
+      <canvas id="session-plan" width="480" height="480" aria-label="Top-down view of the camera path"></canvas>
+      <p class="how">How to read this: the thin grey line is the path of the whole recording, from above. Light dots are frames the page won't use (tracking lost, or just after a relocalization). Each dark arrow is a chosen keyframe, pointing where the camera was looking. If the path matches how you walked, the poses are good.</p>
+
+      <h2>Settings</h2>
+      <div class="grid">
+        <label>Move (m)<input type="number" id="opt-move" value="0.10" min="0.01" step="0.01"></label>
+        <label>Turn (°)<input type="number" id="opt-turn" value="10" min="1" step="1"></label>
+        <label>Max keyframes<input type="number" id="opt-max" value="300" min="1" step="1"></label>
+        <label>Training size
+          <select id="opt-scale">
+            <option value="1" selected>Full</option>
+            <option value="0.5">Half</option>
+          </select>
+        </label>
+        <label>Point cleanup
+          <select id="opt-points">
+            <option value="2" selected>Drop points seen only once (cleaner)</option>
+            <option value="1">Keep points seen only once (more points, noisier)</option>
+            <option value="3">Drop points seen fewer than 3 times (strictest)</option>
+            <option value="0">Write no sparse points (trainer starts from scratch)</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="row">
+        <button id="choose" class="primary">Choose keyframes</button>
+        <button id="make" disabled>Make dataset (.zip)</button>
+      </div>
+      <p class="how" id="kf-info"></p>
+      <p class="warn" id="kf-warn" hidden></p>
+    </section>
+
+    <section class="panel" id="preview" hidden>
+      <h2>Keyframe</h2>
+      <img id="frame-img" alt="Selected keyframe">
+      <input type="range" id="frame-slider" min="0" max="0" value="0" aria-label="Choose keyframe">
+      <p class="how" id="frame-info"></p>
+    </section>
+
+    <!-- Dataset mode: a makescan-v1 zip with depth maps (older captures) -->
+    <section class="panel" id="summary" hidden>
+      <h2>Capture</h2>
+      <dl>
+        <dt>Keyframes</dt><dd id="s-frames">–</dd>
+        <dt>Image size</dt><dd id="s-size">–</dd>
+        <dt>Frames with depth</dt><dd id="s-depth">–</dd>
+      </dl>
+      <canvas id="plan" width="480" height="480" aria-label="Top-down view of camera positions"></canvas>
+      <p class="how">How to read this: each arrow is a camera seen from above. The arrow points where that camera was looking. The line joins the frames in the order they were taken. If the path matches how you walked around the room, the poses are good.</p>
+      <div class="row">
+        <button id="export" class="primary" disabled>Export point cloud (.ply)</button>
+      </div>
+      <p class="how">Needs depth maps, which XR and SE captures don't have (future LiDAR iPhone). The file opens in CloudCompare, Blender, MeshLab, and ReCap (convert to .rcp first).</p>
+    </section>
+
+    <p id="progress" class="how" role="status"></p>
+  </main>
+
+  <footer>
+    <div id="errors" class="errors" hidden></div>
+  </footer>
+
+  <script src="zip.js"></script>
+  <script src="mp4.js"></script>
+  <script src="select.js"></script>
+  <script src="frames.js"></script>
+  <script src="dataset.js"></script>
+  <script src="settings.js"></script>
+  <script src="config.js"></script>
+  <script src="chrome.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

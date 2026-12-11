@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Shimmy Splat Scan — app screens mockup</title>
+  <style>
+    :root { --paper:#f4efe6; --ink:#1d1b18; --muted:#6b645a; --red:#b5452c; --line:rgba(29,27,24,.18); }
+    * { box-sizing: border-box; }
+    body { margin:0; background:#e4ddd0; color:var(--ink); font-family: ui-serif, Georgia, serif; padding:28px 24px 40px; }
+    h1 { font-size:20px; margin:0 0 4px; font-weight:600; }
+    .sub { color:var(--muted); font-size:13px; margin:0 0 22px; max-width:900px; line-height:1.5; }
+    .row { display:flex; gap:28px; flex-wrap:wrap; align-items:flex-start; }
+    .cap { font-size:13px; color:var(--muted); margin-top:10px; max-width:390px; line-height:1.45; }
+    .cap b { color:var(--ink); }
+
+    /* phone frame */
+    .phone { position:relative; width:390px; height:844px; border-radius:44px; border:10px solid var(--ink); overflow:hidden; background:var(--paper); }
+    .status { height:44px; display:flex; justify-content:space-between; align-items:center; padding:0 26px; font: 600 14px -apple-system, Helvetica, Arial, sans-serif; background:var(--paper); }
+    .mono { font-family: ui-monospace, Menlo, Consolas, monospace; }
+
+    /* 1 capture */
+    .cam { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+    .cam-wrap { position:absolute; inset:0; }
+    .top { position:absolute; top:54px; left:12px; right:12px; background:rgba(244,239,230,.94); border:1px solid var(--ink); padding:10px 12px; }
+    .top .big { font: 600 16px ui-monospace, Menlo, Consolas, monospace; }
+    .top .line { font: 13px ui-monospace, Menlo, Consolas, monospace; margin-top:4px; display:flex; gap:14px; flex-wrap:wrap; }
+    .hint { position:absolute; left:12px; right:12px; bottom:262px; background:rgba(244,239,230,.94); border:1px solid var(--red); color:var(--red); padding:10px 12px; font: 14px ui-monospace, Menlo, Consolas, monospace; }
+    .bottom { position:absolute; left:12px; right:12px; bottom:112px; background:rgba(244,239,230,.96); border:1px solid var(--ink); padding:10px; display:flex; gap:10px; align-items:center; }
+    .map { width:110px; height:110px; border:1px solid var(--ink); background:#fffdf8; flex:none; position:relative; }
+    .legend { flex:1; font: 12px ui-monospace, Menlo, Consolas, monospace; line-height:1.7; }
+    .sw { display:inline-block; width:11px; height:11px; margin-right:6px; vertical-align:middle; border:1px solid var(--ink); }
+    .rec { position:absolute; left:50%; transform:translateX(-50%); bottom:30px; width:72px; height:72px; border-radius:50%; border:3px solid var(--ink); background:transparent; }
+    .rec::after { content:""; position:absolute; inset:6px; border-radius:50%; background:var(--red); }
+    .rec.on::after { border-radius:4px; inset:21px; background:var(--red); }
+    .recbar { position:absolute; left:12px; right:12px; bottom:14px; height:0; }
+
+    /* 2 list + 3 detail */
+    .nav { height:52px; display:flex; align-items:center; justify-content:space-between; padding:0 16px; border-bottom:1px solid var(--line); }
+    .nav .title { font: 600 17px -apple-system, Helvetica, Arial, sans-serif; }
+    .nav .back { color:var(--red); font: 16px -apple-system, Helvetica, Arial, sans-serif; }
+    .free { font: 13px ui-monospace, Menlo, Consolas, monospace; color:var(--muted); padding:12px 16px; border-bottom:1px solid var(--line); }
+    .item { padding:14px 16px; border-bottom:1px solid var(--line); min-height:64px; display:flex; justify-content:space-between; align-items:center; }
+    .item .name { font: 15px ui-monospace, Menlo, Consolas, monospace; }
+    .item .meta { font: 12px ui-monospace, Menlo, Consolas, monospace; color:var(--muted); margin-top:3px; }
+    .item .flag { color:var(--red); font: 12px ui-monospace, Menlo, Consolas, monospace; }
+    .chev { color:var(--muted); font-size:18px; }
+    .empty { padding:18px 16px; color:var(--muted); font: 14px -apple-system, Helvetica, Arial, sans-serif; line-height:1.5; }
+    .btn { display:block; margin:16px; height:56px; text-align:center; border:2px solid var(--ink); background:var(--paper); font: 600 16px/52px -apple-system, Helvetica, Arial, sans-serif; }
+    .btn.solid { background:var(--ink); color:var(--paper); }
+    .formrow { display:flex; justify-content:space-between; padding:14px 16px; border-bottom:1px solid var(--line); font: 14px ui-monospace, Menlo, Consolas, monospace; }
+    .foot { padding:12px 16px; color:var(--muted); font: 13px -apple-system, Helvetica, Arial, sans-serif; line-height:1.5; }
+    .err { color:var(--red); padding:0 16px; font: 13px -apple-system, Helvetica, Arial, sans-serif; }
+  </style>
+</head>
+<body>
+  <h1>Shimmy Splat Scan — app screens (mockup)</h1>
+  <p class="sub">Four screens as they would sit on an iPhone XR or SE. Drawn from the SwiftUI code in <span class="mono">ios/MakeScan/</span>, so layout and wording match what is built. Nothing here has run on a phone yet. The camera picture is a synthetic stand-in.</p>
+
+  <div class="row">
+
+    <!-- 0. Home (first screen) -->
+    <div>
+      <div class="phone">
+        <div class="status"><span>9:41</span><span>▮▮▮</span></div>
+        <div class="nav"><span class="title">Shimmy Splat Scan</span><span></span></div>
+        <div style="padding:20px 24px 0; text-align:center;">
+          <div style="margin:0 auto; width:104px; height:104px; border:2px solid var(--ink); background:#fffdf8; display:flex; align-items:center; justify-content:center; color:var(--red); font-size:44px;">◇</div>
+          <div style="font: 600 28px Georgia, serif; margin-top:18px;">Shimmy Splat Scan</div>
+          <div style="font: 15px Georgia, serif; color:var(--ink); opacity:.8; line-height:1.5; margin-top:12px;">Walk slowly around a room with your iPhone. The app records the video and where the camera was for each frame. Copy the recording to your PC, and it builds a 3D view you can walk through.</div>
+        </div>
+        <div style="padding:20px 20px 0; display:flex; flex-direction:column; gap:12px;">
+          <div class="btn solid" style="margin:0; height:60px; line-height:60px; text-align:left; padding-left:16px;">● &nbsp;Start a scan</div>
+          <div class="btn" style="margin:0; height:60px; line-height:60px; text-align:left; padding-left:16px; background:#fffdf8;">☰ &nbsp;Sessions</div>
+          <div class="btn" style="margin:0; height:60px; line-height:60px; text-align:left; padding-left:16px; background:#fffdf8;">1 &nbsp;How a scan works</div>
+          <div class="btn" style="margin:0; height:60px; line-height:60px; text-align:left; padding-left:16px; background:#fffdf8;">? &nbsp;Help</div>
+          <div class="btn" style="margin:0; height:60px; line-height:60px; text-align:left; padding-left:16px; background:#fffdf8;">↺ &nbsp;Version history</div>
+        </div>
+        <div class="mono" style="text-align:center; font-size:12px; color:var(--muted); margin-top:18px;">Version 0.2.0 (build 2)</div>
+      </div>
+      <div class="cap"><b>0. Home (first screen).</b> Opens first. It says what the app does, and has one large button for each part: start a scan, sessions, a sample run, help and the version history. The logo is a placeholder.</div>
+    </div>
+
+    <!-- 1. Capture -->
+    <div>
+      <div class="phone">
+        <img class="cam" src="../mockups/assets/camera-frame.jpg" alt="Camera view (synthetic stand-in)">
+        <div class="top">
+          <div class="big">TRACKING · GOOD</div>
+          <div class="line"><span>Features 214</span><span>Frames 412</span><span>Dropped 0</span></div>
+          <div class="line"><span>Seen 2+ times: 58%</span><span>0:41</span></div>
+        </div>
+        <div class="hint">Left wall: seen 1–2 times. Walk back slowly.</div>
+        <div class="bottom">
+          <div class="map"></div>
+          <div class="legend">
+            <div><span class="sw" style="background:var(--red)"></span>not yet seen</div>
+            <div><span class="sw" style="background:#c98a1b"></span>seen 1–2 times</div>
+            <div><span class="sw" style="background:#3f7d4e"></span>seen 3+ times</div>
+          </div>
+        </div>
+        <div class="rec on" aria-label="Stop recording"></div>
+      </div>
+      <div class="cap"><b>1. Capture.</b> Camera fills the screen. The top box gives tracking state and counts. The grid shows where the room has been covered. The red square stops the recording. A warning appears in the top box if the phone gets hot.</div>
+    </div>
+
+    <!-- 2. Sessions list -->
+    <div>
+      <div class="phone">
+        <div class="status"><span>9:41</span><span>▮▮▮</span></div>
+        <div class="nav"><span class="title">Sessions</span><span class="back">+ </span></div>
+        <div class="free">Free space: 41.2 GB</div>
+        <div class="item">
+          <div><div class="name">session-20261211-094512</div><div class="meta">42 s · 38.4 MB</div></div>
+          <span class="chev">›</span>
+        </div>
+        <div class="item">
+          <div><div class="name">session-20261210-181033</div><div class="meta">10 s · 9.7 MB</div></div>
+          <span class="chev">›</span>
+        </div>
+        <div class="item">
+          <div><div class="name">session-20261210-160215</div><div class="meta">61 s · 55.1 MB · ended: interrupted</div></div>
+          <span class="chev">›</span>
+        </div>
+        <div class="item">
+          <div><div class="name">session-20261209-220801</div><div class="meta">18 s · 16.0 MB · <span class="flag">did not stop cleanly</span></div></div>
+          <span class="chev">›</span>
+        </div>
+      </div>
+      <div class="cap"><b>2. Sessions.</b> Newest first. Each row shows length, size and how it ended. Swipe left on a row to delete it. A confirmation says the file is removed from the phone, so copy it to the PC first.</div>
+    </div>
+
+    <!-- 3. Session detail -->
+    <div>
+      <div class="phone">
+        <div class="status"><span>9:41</span><span>▮▮▮</span></div>
+        <div class="nav"><span class="back">‹ Sessions</span><span class="title" style="font-size:15px">Session</span><span style="width:60px"></span></div>
+        <div class="formrow"><span>Folder</span><span>session-20261211-094512</span></div>
+        <div class="formrow"><span>Size</span><span>38.4 MB</span></div>
+        <div class="btn solid">Prepare zip</div>
+        <div class="foot">On the PC, use iTunes or the Apple Devices app: iPhone → File Sharing → Shimmy Splat Scan. Save the zip outside the repo.</div>
+      </div>
+      <div class="cap"><b>3. One session.</b> Tap <b>Prepare zip</b>. Once it is ready, the same button becomes <b>Share</b>. The footer gives the path to the PC. Nothing is uploaded anywhere.</div>
+    </div>
+
+    <!-- 4. Stopped by the phone -->
+    <div>
+      <div class="phone">
+        <div class="status"><span>9:41</span><span>▮▮▮</span></div>
+        <div class="nav"><span class="title">Sessions</span><span></span></div>
+        <div class="free">Free space: 41.2 GB</div>
+        <div class="item">
+          <div><div class="name">session-20261211-101122</div><div class="meta">24 s · 22.1 MB · ended: interrupted</div></div>
+          <span class="chev">›</span>
+        </div>
+        <div class="empty">The phone locked during this recording. Everything up to that moment is kept, and the session still passes the PC check.</div>
+      </div>
+      <div class="cap"><b>4. Phone locked mid-recording.</b> The app stops on its own and marks the session <b>interrupted</b>. It does not lose the frames already written. This is the device check 5 in <span class="mono">SIDELOAD.md</span>.</div>
+    </div>
+
+  </div>
+</body>
+</html>

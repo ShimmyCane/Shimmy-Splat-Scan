@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Shimmy Splat Scan — splat viewer</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Shimmy Splat Scan: splat viewer</h1>
+    <p class="sub">Runs on this computer. Nothing is uploaded. Sizes follow the units in Settings (the gear, lower right). Not checked against a tape measure yet.</p>
+  </header>
+
+  <main>
+    <section class="panel">
+      <h2>Load</h2>
+      <div class="grid2">
+        <label class="drop"><span>Splat file (.ply)</span><input type="file" id="splat-file" accept=".ply"></label>
+        <label class="drop"><span>Session zip (optional: room planes and camera path)</span><input type="file" id="session-file" accept=".zip,application/zip"></label>
+      </div>
+      <p class="how" id="status">Choose a .ply splat to begin.</p>
+    </section>
+
+    <section class="panel">
+      <div class="stage-bar">
+        <div class="row">
+          <button id="mode-orbit" class="primary" disabled>Orbit</button>
+          <button id="mode-walk" disabled>Walk</button>
+          <button id="reset" disabled>Reset view</button>
+        </div>
+        <p class="how" id="mode-hint">Orbit: drag to turn, wheel to zoom, right-drag to pan.</p>
+      </div>
+      <div id="stage" class="stage" aria-label="3D view of the scan"></div>
+      <p class="how">Walk: click the view to look around, then W A S D to move (Shift to run). Eye height is set in Settings. Press Esc to leave walk mode.</p>
+    </section>
+
+    <section class="panel">
+      <h2>Layers</h2>
+      <div class="row">
+        <label class="check"><input type="checkbox" id="layer-large" disabled> Large (walls, floor, ceiling, tagged boxes)</label>
+        <label class="check"><input type="checkbox" id="layer-small" disabled> Small (everything else)</label>
+        <label class="check"><input type="checkbox" id="show-path" disabled> Camera path and room planes</label>
+      </div>
+      <p class="how" id="layer-count">No layers yet.</p>
+      <p class="warn" id="scale-warn" hidden></p>
+      <p class="how">How to read this: a splat is large if its centre is inside a box you tagged, or within 5 cm of a wall, floor or ceiling plane (inside that plane's outline). Everything else is small. Tag a box around each large object, such as a desk or cabinet.</p>
+
+      <h2>Boxes</h2>
+      <div class="row">
+        <button id="add-box" disabled>Add box at the view centre</button>
+        <button id="save-layers" disabled>Save layers.json</button>
+        <label class="file-btn">Load layers.json<input type="file" id="load-layers" accept=".json,application/json" disabled></label>
+        <button id="export-layers" class="primary" disabled>Export layers (.zip)</button>
+      </div>
+      <div id="boxes"></div>
+    </section>
+
+    <section class="panel">
+      <h2>Scan</h2>
+      <dl>
+        <dt>Splats</dt><dd id="i-count">–</dd>
+        <dt>Size (x × z)</dt><dd id="i-size">–</dd>
+        <dt>Height (floor to top)</dt><dd id="i-height">–</dd>
+        <dt>Floor height</dt><dd id="i-floor">–</dd>
+        <dt>Splats outside the room</dt><dd id="i-outside">–</dd>
+      </dl>
+    </section>
+
+    <p id="progress" class="how" role="status"></p>
+  </main>
+
+  <footer>
+    <div id="errors" class="errors" hidden></div>
+  </footer>
+
+  <script src="vendor/spark/spark-bundle.js"></script>
+  <script src="zip.js"></script>
+  <script src="ply.js"></script>
+  <script src="layers.js"></script>
+  <script src="dataset.js"></script>
+  <script src="settings.js"></script>
+  <script src="config.js"></script>
+  <script src="chrome.js"></script>
+  <script src="viewer.js"></script>
+</body>
+</html>

@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Shimmy Splat Scan — instructions</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Shimmy Splat Scan: instructions</h1>
+    <p class="sub">Runs on this computer. Nothing is uploaded. Work through the steps in order. Each step says what is tested and what is not.</p>
+  </header>
+
+  <main>
+    <section class="panel">
+      <h2>What you need</h2>
+      <ul>
+        <li>An iPhone XR or SE (no LiDAR), with the Shimmy Splat Scan app.</li>
+        <li>A Windows PC with Chrome or Edge, and iTunes or Apple Devices for file transfer.</li>
+        <li>US Letter paper and a printer, for the marker cards (see step 3).</li>
+        <li>A tape measure (25 ft or longer) and a ruler.</li>
+        <li>A clear floor in the room you are scanning.</li>
+      </ul>
+      <p class="how">The sizes on this page are in feet and inches. Change the units in Settings (the gear, lower right).</p>
+    </section>
+
+    <section class="panel">
+      <h2>1. Record the room</h2>
+      <p>On the phone, open the app, tap <strong>Start a scan</strong>, and walk slowly around the room. Keep the walls and floor in view. Tap stop when you are done.</p>
+      <p class="how">Status: the app compiles in the GitHub build. It has not been run on a phone yet.</p>
+    </section>
+
+    <section class="panel">
+      <h2>2. Move the recording to the PC</h2>
+      <ol>
+        <li>On the phone, open the session and tap <strong>Prepare zip</strong>.</li>
+        <li>On the PC, open iTunes (or the Apple Devices app), choose the iPhone, then <strong>File Sharing</strong>, then <strong>Shimmy Splat Scan</strong>.</li>
+        <li>Drag the session zip into a folder outside the repo, for example <code>Documents\MakeScan\sessions</code>.</li>
+      </ol>
+      <p class="how">Source: <a href="../ios/SIDELOAD.md">ios/SIDELOAD.md</a>. Status: written down, not yet tried on the phone.</p>
+    </section>
+
+    <section class="panel">
+      <h2>3. Print the marker cards (optional, for scale and alignment)</h2>
+      <ol>
+        <li>Open <a href="../tools/markers/markers-letter.pdf">markers-letter.pdf</a> (five sheets, ten cards). Print it at <strong>100% (Actual size)</strong>, not Fit to page.</li>
+        <li>Measure the 4 in bar on each card with a ruler. If it is not 4 inches, do not use the sheet.</li>
+        <li>Cut along the dashed lines. Keep the cards flat.</li>
+        <li>Lay cards flat on the floor where the camera will see them during the recording. Write down which card ID is where.</li>
+      </ol>
+      <p class="how">Status: the cards are tested on synthetic images only. Not yet used in a real room. The large dot sheet is planned and not made yet.</p>
+    </section>
+
+    <section class="panel">
+      <h2>4. Check the session</h2>
+      <ol>
+        <li>Open <a href="index.html">Load and check</a>. Choose the session zip.</li>
+        <li>Look at the result. PASS or WARN means it can be used. FAIL means record it again.</li>
+      </ol>
+      <p class="how">Status: tested on synthetic sessions. Not yet on a real capture.</p>
+    </section>
+
+    <section class="panel">
+      <h2>5. Make the dataset</h2>
+      <ol>
+        <li>On <a href="index.html">Load and check</a>, choose the keyframes and make the dataset.</li>
+        <li>Download the dataset zip and keep it outside the repo.</li>
+      </ol>
+      <p class="how">Status: tested in a headless browser on synthetic data.</p>
+    </section>
+
+    <section class="panel">
+      <h2>6. Train the splat (Brush)</h2>
+      <p>Brush is the trainer for the first proof. The step-by-step guide is <a href="../docs/brush-proof.md">docs/brush-proof.md</a>.</p>
+      <p class="how">Status: Brush has been run on a test dataset. Not yet run on a real room.</p>
+    </section>
+
+    <section class="panel">
+      <h2>7. Look at the result in the viewer</h2>
+      <ol>
+        <li>Open the <a href="viewer.html">Viewer</a>. Choose the splat (.ply) file.</li>
+        <li>Choose the session zip too, to get the room planes and the camera path.</li>
+        <li>Check the scale check line. If it says the splat and the room planes do not match, do not use the layers yet.</li>
+        <li>Walk through the room, tag the big objects as boxes, and export the layers.</li>
+      </ol>
+      <p class="how">Status: tested in a headless browser. Sizes are not yet checked against a tape measure.</p>
+    </section>
+
+    <section class="panel">
+      <h2>Calibration walk (planned)</h2>
+      <p>Later, a short walk past the cards will let the laptop correct the scale and line up two walks of the same room. The scripts exist, but they run from the command line and need Python. They are not on the viewer page yet.</p>
+      <p class="how">Details: <a href="../tools/markers/README.md">tools/markers/README.md</a>. Status: tested on synthetic walks only.</p>
+    </section>
+
+    <section class="panel">
+      <h2>Accuracy</h2>
+      <p>The target is plus or minus one inch. No measurement from this tool has been checked against a tape measure yet. Do not quote a size from it until it has been.</p>
+    </section>
+  </main>
+
+  <footer>
+    <div id="errors" class="errors" hidden></div>
+  </footer>
+
+  <script src="settings.js"></script>
+  <script src="config.js"></script>
+  <script src="chrome.js"></script>
+</body>
+</html>

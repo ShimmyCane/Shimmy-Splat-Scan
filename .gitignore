@@ -1,0 +1,11 @@
+# Real captures, trained splats and third-party tools live here. Never commit them.
+documents/
+# Build results downloaded from CI
+ios/GitHub Action Result/
+*.ipa
+# Generated
+__pycache__/
+*.pyc
+node_modules/
+out/
+.DS_Store

@@ -1,0 +1,6 @@
+# LichtFeld Studio is GPLv3. Its source and build outputs are not part of this repo.
+/src/
+/build/
+/output/
+# The Windows build script puts vcpkg next to src/.
+/vcpkg/

@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Shimmy Splat Scan — Schematic</title>
+  <style>
+    :root {
+      --paper: #f4efe6; --card: #fbf8f2; --ink: #1d1b18; --muted: #6b645a; --rule: #cfc6b6;
+      --accent: #b5452c; --phone: #b5452c; --laptop: #3f7d4e; --ext: #6b645a; --ai: #c98a1b;
+      --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+      --serif: ui-serif, Georgia, "Times New Roman", serif;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--serif); line-height: 1.55; }
+    header, main, footer, nav { max-width: 920px; margin: 0 auto; padding: 16px 24px; }
+    h1 { font-family: var(--mono); font-size: 1.6rem; margin: 8px 0 4px; letter-spacing: .02em; }
+    h2 { font-family: var(--mono); font-size: 1.05rem; text-transform: uppercase; letter-spacing: .07em; margin: 0 0 12px; }
+    h3 { font-family: var(--mono); font-size: .95rem; margin: 16px 0 6px; }
+    p, li { font-size: 1rem; }
+    .sub { color: var(--muted); font-size: .95rem; margin: 0; }
+    nav { display: flex; gap: 8px; flex-wrap: wrap; font-family: var(--mono); font-size: .88rem; padding-top: 12px; }
+    nav a { color: var(--ink); border: 1px solid var(--rule); background: var(--card); padding: 6px 10px; text-decoration: none; }
+    nav a:hover, nav a:focus-visible { border-color: var(--ink); }
+    a { color: var(--ink); }
+    section.card { background: var(--card); border: 1px solid var(--rule); padding: 20px 22px; margin: 18px 0; }
+    .grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; }
+    .pill { display: inline-block; font-family: var(--mono); font-size: .72rem; letter-spacing: .04em; text-transform: uppercase; border: 1px solid currentColor; padding: 2px 7px; margin-right: 6px; white-space: nowrap; }
+    .done { color: var(--laptop); } .partial { color: var(--ai); } .todo { color: var(--muted); } .warn { color: var(--accent); }
+    table { width: 100%; border-collapse: collapse; font-size: .95rem; }
+    th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--rule); vertical-align: top; }
+    th { font-family: var(--mono); font-size: .8rem; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }
+    pre { background: #fffdf8; border: 1px solid var(--rule); padding: 12px 14px; overflow-x: auto; font-family: var(--mono); font-size: .85rem; line-height: 1.45; }
+    .tag { font-family: var(--mono); font-size: .78rem; border: 1px solid var(--rule); padding: 1px 6px; color: var(--muted); }
+    svg.flow { width: 100%; height: auto; display: block; }
+    svg.flow text { font-family: var(--mono); font-size: 12px; fill: var(--ink); }
+    svg.flow .small { font-size: 10.5px; fill: var(--muted); }
+    .legend { display: flex; gap: 16px; flex-wrap: wrap; font-family: var(--mono); font-size: .8rem; color: var(--muted); margin: 6px 0 0; }
+    .legend span::before { content: ""; display: inline-block; width: 12px; height: 12px; margin-right: 6px; vertical-align: -1px; border: 2px solid; }
+    .legend .l-phone::before { border-color: var(--phone); }
+    .legend .l-laptop::before { border-color: var(--laptop); }
+    .legend .l-ext::before { border-color: var(--ext); border-style: dashed; }
+    .legend .l-ai::before { border-color: var(--ai); }
+    ul.clean { list-style: none; padding: 0; margin: 0; }
+    ul.clean li { padding: 6px 0 6px 14px; border-left: 3px solid var(--rule); margin: 6px 0; }
+    ul.clean li.done { border-left-color: var(--laptop); }
+    ul.clean li.partial { border-left-color: var(--ai); }
+    ul.clean li.todo { border-left-color: var(--rule); }
+    ul.clean li.warn { border-left-color: var(--accent); }
+    .risks li { margin-bottom: 8px; }
+    footer { color: var(--muted); font-size: .9rem; border-top: 1px solid var(--rule); margin-top: 24px; }
+    @media (max-width: 600px) { h1 { font-size: 1.3rem; } section.card { padding: 16px; } }
+  </style>
+</head>
+<body>
+<nav aria-label="Pages">
+  <a href="index.html">Home</a>
+  <a href="web/instructions.html">Instructions</a>
+  <a href="web/index.html">Load and check</a>
+  <a href="web/viewer.html">Viewer</a>
+  <a href="schematic.md">Text version (schematic.md)</a>
+</nav>
+
+<header>
+  <h1>Shimmy Splat Scan: schematic</h1>
+  <p class="sub">Started 2026-12-10. Last updated 2026-12-11. Direction: hybrid. The phone records, a static page on a laptop does the rest. Nothing is uploaded, except improvement notes you choose to send.</p>
+  <p class="sub"><span class="pill warn">Not checked on a real capture</span> Everything below is built and tested on synthetic data unless marked otherwise.</p>
+</header>
+
+<main>
+
+<section class="card">
+  <h2>Vision</h2>
+  <p>Capture a space on an iPhone, keep the raw recording, and process it later on a laptop. The result is a navigable 3D model in two layers: <strong>large</strong> (things at least 3 ft × 3 ft: walls, floors, ceilings and big furniture) and <strong>small</strong> (everything else), so the architectural view can hide the small items.</p>
+</section>
+
+<section class="card">
+  <h2>Pipeline</h2>
+  <svg class="flow" viewBox="0 0 900 470" role="img" aria-labelledby="flow-title flow-desc">
+    <title id="flow-title">Pipeline from phone to viewer and export</title>
+    <desc id="flow-desc">The phone records a session; the session goes to the laptop page, which loads and checks it, makes a dataset, trains a splat, opens the viewer, splits the layers and exports. Cards and a dot sheet feed the poses. Notes go to a Supabase table.</desc>
+    <defs>
+      <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path d="M0,0 L10,5 L0,10 z" fill="#1d1b18"/>
+      </marker>
+    </defs>
+
+    <!-- Phone zone -->
+    <rect x="10" y="10" width="250" height="250" fill="none" stroke="#b5452c" stroke-width="2"/>
+    <text x="22" y="32" fill="#b5452c">IPHONE (Swift, ARKit)</text>
+    <rect x="30" y="50" width="210" height="62" fill="#fbf8f2" stroke="#b5452c" stroke-width="1.5"/>
+    <text x="42" y="74">Record video</text>
+    <text class="small" x="42" y="92">H.264 · poses per frame · planes</text>
+    <rect x="30" y="130" width="210" height="62" fill="#fbf8f2" stroke="#b5452c" stroke-width="1.5"/>
+    <text x="42" y="154">Live feedback</text>
+    <text class="small" x="42" y="172">feature points · coverage · tracking</text>
+    <rect x="30" y="210" width="210" height="36" fill="#fbf8f2" stroke="#b5452c" stroke-width="1.5"/>
+    <text x="42" y="233">Burst photos (0.4.0)</text>
+    <path d="M135,112 L135,130" stroke="#1d1b18" stroke-width="1.2" marker-end="url(#arr)"/>
+
+    <!-- Session -->
+    <path d="M270,140 L300,140" stroke="#1d1b18" stroke-width="1.5" marker-end="url(#arr)"/>
+    <rect x="300" y="110" width="120" height="60" fill="#fffdf8" stroke="#1d1b18"/>
+    <text x="312" y="136">Session</text>
+    <text class="small" x="312" y="154">folder or zip</text>
+
+    <!-- Laptop zone -->
+    <rect x="270" y="270" width="620" height="190" fill="none" stroke="#3f7d4e" stroke-width="2"/>
+    <text x="282" y="292" fill="#3f7d4e">LAPTOP (static page, no upload)</text>
+
+
+    <rect x="290" y="306" width="130" height="56" fill="#fbf8f2" stroke="#3f7d4e" stroke-width="1.5"/>
+    <text x="302" y="330">Load and check</text>
+    <text class="small" x="302" y="348">files · keyframes</text>
+
+    <rect x="450" y="306" width="130" height="56" fill="#fbf8f2" stroke="#3f7d4e" stroke-width="1.5"/>
+    <text x="462" y="330">Dataset</text>
+    <text class="small" x="462" y="348">JPEG + transforms.json</text>
+
+    <rect x="610" y="306" width="130" height="56" fill="#fbf8f2" stroke="#3f7d4e" stroke-width="1.5"/>
+    <text x="622" y="330">Train splat</text>
+    <text class="small" x="622" y="348">Brush first</text>
+
+    <rect x="770" y="306" width="110" height="56" fill="#fbf8f2" stroke="#3f7d4e" stroke-width="1.5"/>
+    <text x="782" y="330">Cleanup</text>
+    <text class="small" x="782" y="348">five rules</text>
+
+    <rect x="450" y="390" width="130" height="56" fill="#fbf8f2" stroke="#3f7d4e" stroke-width="1.5"/>
+    <text x="462" y="414">Viewer</text>
+    <text class="small" x="462" y="432">walk · views · layers</text>
+
+    <rect x="610" y="390" width="130" height="56" fill="#fbf8f2" stroke="#3f7d4e" stroke-width="1.5"/>
+    <text x="622" y="414">Export</text>
+    <text class="small" x="622" y="432">splat .ply · OBJ</text>
+
+    <!-- Arrows -->
+    <path d="M360,170 C360,200 355,290 355,306" fill="none" stroke="#1d1b18" stroke-width="1.5" marker-end="url(#arr)"/>
+    <path d="M420,334 L450,334" stroke="#1d1b18" stroke-width="1.5" marker-end="url(#arr)"/>
+    <path d="M580,334 L610,334" stroke="#1d1b18" stroke-width="1.5" marker-end="url(#arr)"/>
+    <path d="M740,334 L770,334" stroke="#1d1b18" stroke-width="1.5" marker-end="url(#arr)"/>
+    <path d="M825,362 L825,390 L580,418" fill="none" stroke="#1d1b18" stroke-width="1.5" marker-end="url(#arr)"/>
+    <path d="M580,418 L610,418" stroke="#1d1b18" stroke-width="1.5" marker-end="url(#arr)"/>
+
+    <!-- Cards -->
+    <rect x="30" y="300" width="210" height="46" fill="none" stroke="#c98a1b" stroke-width="1.5" stroke-dasharray="5 4"/>
+    <text x="42" y="320">Printed cards (+ dot sheet)</text>
+    <text class="small" x="42" y="336">tools/markers · walk alignment</text>
+    <path d="M135,346 L135,380 L290,380" fill="none" stroke="#c98a1b" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#arr)"/>
+    <text class="small" x="150" y="372">poses checked and aligned</text>
+
+    <!-- Notes -->
+    <rect x="30" y="380" width="210" height="46" fill="none" stroke="#6b645a" stroke-width="1.5" stroke-dasharray="5 4"/>
+    <text x="42" y="400">Notes (only)</text>
+    <text class="small" x="42" y="416">Supabase · insert only</text>
+  </svg>
+  <div class="legend">
+    <span class="l-phone">phone</span><span class="l-laptop">laptop</span><span class="l-ai">optional calibration</span><span class="l-ext">notes only, never captures</span>
+  </div>
+  <p class="sub">The browser step needs no structure-from-motion, because ARKit gives the poses. The cards and the dot sheet are a check on those poses, not a replacement for them.</p>
+</section>
+
+<div class="grid2">
+  <section class="card">
+    <h2>Device</h2>
+    <ul class="clean">
+      <li><strong>Capture phone:</strong> iPhone XR or SE (3rd gen). No LiDAR. Metric poses from ARKit's visual-inertial tracking.</li>
+      <li><strong>Processing laptop:</strong> Windows PC with a discrete GPU, Chrome or Edge. No Mac.</li>
+      <li><strong>App build:</strong> GitHub Actions macOS runner, unsigned .ipa. Sideloaded with Sideloadly and a free Apple ID. Sessions come back through iTunes File Sharing.</li>
+      <li><strong>Future:</strong> a LiDAR iPhone Pro would add depth and a live mesh. Not built.</li>
+    </ul>
+  </section>
+  <section class="card">
+    <h2>Accuracy target</h2>
+    <p><strong>±1 inch (about ±25 mm).</strong> A hard target for later. <span class="pill warn">Unverified</span> for phone-only room capture. Scale and dimensions are deferred, so the first build does not test it. No size from this tool has been checked against a tape measure.</p>
+  </section>
+</div>
+
+<section class="card">
+  <h2>Test and scope by stage</h2>
+  <table>
+    <thead><tr><th>Stage</th><th>Subject</th><th>What it delivers</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td><strong>Office scene</strong> (first test, room scale)</td><td>Walk-around capture saved as a session, viewed as a splat, layers checked by eye</td></tr>
+      <tr><td>2</td><td><strong>Object</strong></td><td>Orbit capture of one item, for detail checks</td></tr>
+      <tr><td>3</td><td><strong>Area</strong> (several rooms)</td><td>Several rooms in one result, with adjacency checks</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="card">
+  <h2>Session folder (phone output)</h2>
+  <pre>session-YYYYMMDD-HHMMSS/
+  session.json     device, times, video size, frames written and dropped, why it stopped
+  capture.mp4      H.264, 1920 × 1440, 30 fps, no B-frames (video sessions)
+  poses.jsonl      one line per frame written:
+                   {"i", "pts", "t", "T" (16 numbers, row-major camera-to-world, metres),
+                    "K" (fx, fy, cx, cy), "track", "reason"}
+  planes.json      ARKit planes with classification (wall, floor, ceiling …)
+  points.jsonl     feature points, every 10th frame (seed for splat training)
+
+  Burst photo sessions (spec 1.7): images/NNNN.jpg, one full-size JPEG per photo;
+  poses.jsonl has "file" for each photo; session.json has "mode": "photos".</pre>
+  <p>The frame index <code>i</code> links a pose to a video frame: the phone writes a pose only after its frame is appended, and the laptop decodes frames by counting. Full definitions: <a href="spec/makescan-session-v1.md">spec/makescan-session-v1.md</a>.</p>
+</section>
+
+<section class="card">
+  <h2>Dataset (makescan-v1, laptop side)</h2>
+  <ul class="clean">
+    <li><code>transforms.json</code>: camera convention (ARKit: looks down −Z, +Y up), and per frame <code>file_path</code>, <code>transform_matrix</code> (camera-to-world, metres), <code>timestamp</code>, <code>source_frame</code>, and that frame's <code>fl_x</code>, <code>fl_y</code>, <code>cx</code>, <code>cy</code>, <code>w</code>, <code>h</code>.</li>
+    <li><code>images/NNNN.jpg</code>: selected frames (video) or the full-size photos (burst), in sensor orientation.</li>
+    <li><code>sparse.ply</code>: merged from the session's feature points.</li>
+    <li><code>depth/NNNN.f32</code>: optional, LiDAR only, later.</li>
+  </ul>
+  <p>The format uses nerfstudio-style keys, so other splat trainers can read it.</p>
+</section>
+
+<section class="card">
+  <h2>Live feedback (on the phone)</h2>
+  <p>No LiDAR, so no live mesh. The live view shows signals that work on XR and SE: feature points coloured by how many <strong>different viewpoints</strong> saw them (red 1–2, amber 3–5, green 6+; a new viewpoint is 5 cm or 5° of motion), low-coverage markers with a short note, the camera path, and tracking warnings. These show coverage and tracking. They do not prove a measurement is accurate.</p>
+  <p class="sub">Mockup: <a href="mockups/live-feedback.html">mockups/live-feedback.html</a>.</p>
+</section>
+
+<section class="card">
+  <h2>Layers and export</h2>
+  <ul class="clean">
+    <li><strong>Large:</strong> at least 3 ft × 3 ft. Walls, floors and ceilings from ARKit plane detection; other large objects tagged by a box in the viewer.</li>
+    <li><strong>Small:</strong> everything else.</li>
+    <li>A splat is large if its centre is inside a tagged box, or within 5 cm of a wall, floor or ceiling plane.</li>
+    <li><strong>Export:</strong> splat <code>.ply</code> files (full, large, small); coloured point clouds <code>.ply</code> per layer; <code>layers.obj</code> with the planes and boxes. Splats stay in <code>.ply</code> because OBJ and glTF cannot carry them for architecture programs. No DXF for now.</li>
+  </ul>
+</section>
+
+<section class="card">
+  <h2>Milestones</h2>
+  <p class="sub">Reordered in the v1.5 review: prove the data before building the trainer. Letters match <a href="todo.md">todo.md</a>.</p>
+  <ul class="clean">
+    <li class="done"><span class="pill done">Done</span><strong>A. Test data and checker.</strong> Synthetic session and <code>tools/check_session.py</code>.</li>
+    <li class="done"><span class="pill done">Done</span><strong>B. Laptop session loader.</strong> Zip or folder, MP4 reader, decode by index, frame selection, dataset writer. Headless tests.</li>
+    <li class="partial"><span class="pill partial">CI only</span><strong>C. Capture app (Swift).</strong> Compiled by GitHub Actions. Device checks C2 and C3 are Jimmy's.</li>
+    <li class="todo"><span class="pill todo">Not yet</span><strong>D. First office capture</strong>, checked with the session checker.</li>
+    <li class="partial"><span class="pill partial">Brush run</span><strong>E. Pipeline proof:</strong> Brush run on a test dataset. Decides whether drift is a problem. Not yet on a real room.</li>
+    <li class="done"><span class="pill done">Built</span><strong>F. Standalone viewer:</strong> orbit, walk (inside the room), saved views, layers. Tested headless.</li>
+    <li class="done"><span class="pill done">Built</span><strong>G. Layers and export:</strong> planes and boxes, split, export. Tested headless.</li>
+    <li class="partial"><span class="pill partial">Built</span><strong>Burst photo sessions (spec 1.7):</strong> phone and intake. Not yet tried from the phone.</li>
+    <li class="partial"><span class="pill partial">Built</span><strong>Printed cards and walk alignment:</strong> tested on synthetic walks only.</li>
+    <li class="partial"><span class="pill partial">Built</span><strong>Splat cleanup:</strong> five rules, tested on planted splats. Thresholds need a real scan.</li>
+    <li class="todo"><span class="pill todo">Later</span><strong>H. Training inside the page.</strong></li>
+    <li class="todo"><span class="pill todo">Future</span><strong>I.</strong> Object and area capture, scale and dimensions against ±1 inch, LiDAR, E57.</li>
+  </ul>
+</section>
+
+<section class="card">
+  <h2>Current state (2026-12-11)</h2>
+  <ul class="clean">
+    <li class="partial"><strong>Phone app 0.5.0</strong> (built in CI, not run on a phone): video sessions and burst photo sessions.</li>
+    <li class="done"><strong>Intake page</strong> (<a href="web/index.html">Load and check</a>): reads video and photo sessions from a zip or a folder, checks the files (READY, MISSING, OPTIONAL), makes the dataset from the full-size photos for bursts.</li>
+    <li class="done"><strong>Viewer</strong> (<a href="web/viewer.html">Viewer</a>): walk stays inside the room outline; saved views; PNG; frame rate; units and walk eye height from Settings.</li>
+    <li class="done"><strong>Every page:</strong> page links, a settings button, the <a href="web/instructions.html">instructions</a>, and a notes form. Notes go to a Supabase notes table (insert only); until it is set up they stay on the computer.</li>
+    <li class="partial"><strong>Printed cards</strong> (<code>tools/markers/</code>): a Letter PDF of ten ArUco cards, a detector, a scale check, and walk alignment. Synthetic walks only.</li>
+    <li class="partial"><strong>Splat cleanup</strong> (<code>tools/splat_cull.py</code>): five reported rules; never changes the original.</li>
+    <li class="warn"><strong>Not yet done:</strong> a real burst from the phone; the card and dot review for the poses; a real trained splat through the cleanup; the ±1 inch check against a tape measure.</li>
+  </ul>
+</section>
+
+<section class="card">
+  <h2>Known risks and unknowns</h2>
+  <ul class="clean risks">
+    <li><strong>Room-scale drift.</strong> The first test is an office, so ARKit drift over the room is the main risk to the splat and layers.</li>
+    <li><strong>Trainer rescaling.</strong> Some trainers normalise the world, which would break metric layers and the overlay. Check in step E.</li>
+    <li><strong>Accuracy.</strong> ARKit scale without LiDAR is often within 1–3%; ±1 inch over 5 m is 0.5%. Measure, do not assume.</li>
+    <li><strong>Phone heat and dropped frames.</strong> H.264 plus ARKit for minutes may heat the phone. The app records thermal state and dropped frames.</li>
+    <li><strong>Free signing.</strong> The sideloaded app stops opening after 7 days; re-sign weekly with Sideloadly.</li>
+    <li><strong>Build minutes.</strong> The repo is private, so macOS build minutes count at a higher rate. Builds run only on changes under <code>ios/</code>.</li>
+    <li><strong>No local debugger.</strong> Debugging is from build logs and phone tests. Expect several fix rounds.</li>
+    <li><strong>Storage.</strong> Raw sessions are kept, so a room may be a few hundred MB.</li>
+    <li><strong>Licence.</strong> The original 3DGS code is non-commercial. Check the licence of any reused code.</li>
+    <li><strong>Tagging effort.</strong> Manual boxes may be slow for a whole office.</li>
+  </ul>
+</section>
+
+<section class="card">
+  <h2>Privacy</h2>
+  <ul class="clean">
+    <li>Captures of real rooms or clients stay out of git. Use synthetic or small test clips.</li>
+    <li>Processing stays on the laptop, in the browser. The page does not send captures to any server.</li>
+    <li><strong>One exception, approved by Jimmy on 2026-12-11:</strong> improvement notes may be saved to a Supabase notes table (insert only for the page). No capture, session, dataset or layer is ever sent.</li>
+  </ul>
+</section>
+
+<section class="card">
+  <h2>Decisions log</h2>
+  <table>
+    <thead><tr><th>Date</th><th>Decision</th></tr></thead>
+    <tbody>
+      <tr><td>2026-12-10</td><td>Option B (fully client-side). Hybrid: the phone captures with ARKit poses; the browser processes and views. Device is XR or SE, no LiDAR.</td></tr>
+      <tr><td>2026-12-10</td><td>Layers are large (≥ 3 ft × 3 ft) and small. Large objects are tagged by boxes.</td></tr>
+      <tr><td>2026-12-10 (v1.4)</td><td>First test is an office at room scale. The phone records the session and gives live feedback only; the on-device sparse cloud is dropped. Raw sessions are kept; the laptop selects frames.</td></tr>
+      <tr><td>2026-12-10 (v1.5)</td><td>Frame index is the pose-to-frame link (no B-frames). Data first: loader and recorder, then a pipeline proof with Brush, then viewer and layers.</td></tr>
+      <tr><td>2026-12-10 (v1.6)</td><td>Feature points and planes both recorded. Autofocus on; out-of-focus frames rejected (sharpness below half the median). Results open first in our own viewer.</td></tr>
+      <tr><td>2026-12-10 (F1)</td><td>Splat renderer: Spark 2.4.0 on three 0.187.0, bundled into one classic script under <code>web/vendor/spark/</code>. Rejected: gsplat, separate ES modules and PlayCanvas, for <code>file://</code> reasons or size.</td></tr>
+      <tr><td>2026-12-10 (v1.7)</td><td>Windows PC only. The app is compiled on a GitHub Actions macOS runner and sideloaded with Sideloadly and a free Apple ID.</td></tr>
+      <tr><td>2026-12-11</td><td>Named Shimmy Splat Scan (repo Shimmy-Splat-Scan), now its own repo. Internal names (MakeScan, makescan-v1) are unchanged on purpose.</td></tr>
+      <tr><td>2026-12-11</td><td>Burst photo mode (app 0.4.0, spec 1.7). Every usable photo is a keyframe; sharpness is not measured for photos yet.</td></tr>
+      <tr><td>2026-12-11</td><td>The burst <code>session.json</code> key is <code>format</code>, as the spec says. The app wrote <code>spec</code>; the page now accepts either and the app writes <code>format</code>.</td></tr>
+      <tr><td>2026-12-11</td><td>Printed cards are a Letter PDF (3.0 in marker, 4.5 in card, a 4 in bar). Sightings more than 50° off a card's normal are left out of the alignment.</td></tr>
+      <tr><td>2026-12-11</td><td>Notes go to the Architecture Supabase project (<code>makescan_notes</code>, insert only, approved by Jimmy). The Family project is not used.</td></tr>
+      <tr><td>2026-12-11</td><td>Splat cleanup has five rules, each reported. The thresholds are defaults for review.</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="card">
+  <h2>Where to read more</h2>
+  <ul class="clean">
+    <li><a href="schematic.md">schematic.md</a>: this page as text, the full version.</li>
+    <li><a href="spec/makescan-session-v1.md">spec/makescan-session-v1.md</a>: the file formats.</li>
+    <li><a href="todo.md">todo.md</a>: the build plan, step by step.</li>
+    <li><a href="convo/convo v1.8.md">convo v1.8</a>: latest questions for Jimmy. Earlier: <a href="convo/convo v1.7.md">v1.7</a> (Windows build setup).</li>
+    <li><a href="ai/lessons.md">ai/lessons.md</a> and <a href="ai/brief.md">ai/brief.md</a>: what went wrong, and the current state.</li>
+  </ul>
+</section>
+
+</main>
+
+<footer>
+  <p>Shimmy Splat Scan. Runs on this computer. Nothing is uploaded, except notes you choose to send.</p>
+</footer>
+</body>
+</html>

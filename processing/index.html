@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Shimmy Splat Scan — processing (under construction)</title>
+  <style>
+    :root { --paper:#f4efe6; --card:#fffdf8; --ink:#1d1b18; --muted:#6b645a; --red:#b5452c; --amber:#c98a1b; --green:#3f7d4e; }
+    * { box-sizing: border-box; }
+    body { margin:0; background:var(--paper); color:var(--ink); font-family: ui-serif, Georgia, serif; padding:28px 20px 48px; }
+    main { max-width: 880px; margin: 0 auto; }
+    h1 { font-size: 26px; margin: 0 0 6px; }
+    h2 { font-size: 18px; margin: 28px 0 10px; }
+    p { line-height: 1.55; margin: 8px 0; }
+    .banner { border: 2px solid var(--ink); background: var(--card); padding: 12px 14px; margin: 16px 0 6px; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 14px; }
+    .banner b { color: var(--red); }
+    .stage { display: grid; grid-template-columns: 36px 1fr auto; gap: 12px; align-items: start; border: 1px solid var(--ink); background: var(--card); padding: 12px 14px; margin-bottom: 10px; }
+    .num { font: 600 18px ui-monospace, Menlo, Consolas, monospace; color: var(--muted); }
+    .stage h3 { font-size: 16px; margin: 0 0 4px; }
+    .stage p { margin: 4px 0 0; font-size: 14px; color: var(--muted); }
+    .pill { font: 600 12px ui-monospace, Menlo, Consolas, monospace; padding: 3px 8px; border: 1px solid; white-space: nowrap; }
+    .built { color: var(--green); border-color: var(--green); }
+    .partial { color: var(--amber); border-color: var(--amber); }
+    .todo { color: var(--red); border-color: var(--red); }
+    .future { color: var(--muted); border-color: var(--muted); }
+    table { width: 100%; border-collapse: collapse; background: var(--card); border: 1px solid var(--ink); font-size: 14px; }
+    th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid rgba(29,27,24,.18); vertical-align: top; }
+    th { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 12px; }
+    td code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 13px; }
+    a { color: var(--red); }
+    .links { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 8px; }
+    .links a { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 14px; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Shimmy Splat Scan: processing</h1>
+    <p>From a phone recording to a 3D view you can walk through. Processing runs on the Windows PC for now, in the browser, and nothing is uploaded.</p>
+
+    <div class="banner"><b>UNDER CONSTRUCTION.</b> The working pieces are built and tested in the sandbox. None has yet been run on a real capture on the PC or the phone.</div>
+
+    <h2>Stages</h2>
+
+    <div class="stage">
+      <div class="num">1</div>
+      <div><h3>Capture on the phone</h3><p>Video and a pose for each frame, saved as a session folder. Live feedback while recording.</p></div>
+      <span class="pill built">BUILT · not run on phone</span>
+    </div>
+    <div class="stage">
+      <div class="num">2</div>
+      <div><h3>Check the session (PC)</h3><p><code>tools/check_session.py</code> prints PASS, WARN or FAIL for a session zip.</p></div>
+      <span class="pill built">BUILT · synthetic only</span>
+    </div>
+    <div class="stage">
+      <div class="num">3</div>
+      <div><h3>Keyframes and dataset</h3><p>Pick the sharpest frames and write a dataset (JPEG and <code>transforms.json</code>). Runs in <code>web/</code>.</p></div>
+      <span class="pill partial">BUILT · headless tests only</span>
+    </div>
+    <div class="stage">
+      <div class="num">4</div>
+      <div><h3>Splat training</h3><p>First proof with Brush on the PC, by hand (<code>docs/brush-proof.md</code>). Needs a discrete GPU.</p></div>
+      <span class="pill todo">NOT RUN</span>
+    </div>
+    <div class="stage">
+      <div class="num">5</div>
+      <div><h3>Viewer and layers</h3><p>Orbit and walk, camera path, planes, scale check, boxes, large and small layers.</p></div>
+      <span class="pill partial">BUILT · headless tests only</span>
+    </div>
+    <div class="stage">
+      <div class="num">6</div>
+      <div><h3>Export</h3><p>Splat and point cloud <code>.ply</code> files, <code>layers.obj</code> and <code>layers.json</code>, in one zip.</p></div>
+      <span class="pill partial">BUILT · headless tests only</span>
+    </div>
+    <div class="stage">
+      <div class="num">7</div>
+      <div><h3>Cloud processing</h3><p>Same steps on a server. Open questions: where it runs, who can see the data, what is uploaded, and the cost. No upload code yet.</p></div>
+      <span class="pill future">UNDER CONSTRUCTION</span>
+    </div>
+    <div class="stage">
+      <div class="num">8</div>
+      <div><h3>Architecture formats</h3><p>DXF or other formats, chosen once the viewer output is proven.</p></div>
+      <span class="pill future">LATER</span>
+    </div>
+
+    <h2>Output files (stage 6)</h2>
+    <table>
+      <tr><th>File</th><th>What it is</th></tr>
+      <tr><td><code>scan_full.ply</code></td><td>Splat, the whole room (splat viewers)</td></tr>
+      <tr><td><code>scan_large.ply</code></td><td>Splat, large layer: at least 3 ft × 3 ft</td></tr>
+      <tr><td><code>scan_small.ply</code></td><td>Splat, small layer: everything else</td></tr>
+      <tr><td><code>points_large.ply</code>, <code>points_small.ply</code></td><td>Coloured point clouds (Rhino, CloudCompare, Blender)</td></tr>
+      <tr><td><code>layers.obj</code></td><td>Planes and tagged boxes, group <code>large</code></td></tr>
+      <tr><td><code>layers.json</code></td><td>Which items are in each layer, and the settings used</td></tr>
+    </table>
+
+    <h2>Where to go</h2>
+    <div class="links">
+      <a href="../web/viewer.html">Open the viewer</a>
+      <a href="../spec/makescan-session-v1.md">File formats (spec)</a>
+      <a href="../docs/brush-proof.md">Brush guide</a>
+      <a href="../ios/SIDELOAD.md">Install the app</a>
+    </div>
+
+    <p style="margin-top:28px; font-size:13px; color:var(--muted);">Results stay on the PC, outside the repo. Source: <code>processing/README.md</code>.</p>
+  </main>
+</body>
+</html>

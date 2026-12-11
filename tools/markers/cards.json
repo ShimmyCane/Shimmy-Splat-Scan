@@ -1,0 +1,15 @@
+{
+  "dictionary": "DICT_4X4_50",
+  "marker_in": 3.0,
+  "card_in": 4.5,
+  "dpi": 300,
+  "page": "Letter",
+  "ids": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9],
+  "scale_sheet": {
+    "ids": [40, 41],
+    "marker_in": 2.0,
+    "baseline_in": 8.0,
+    "note": "The graphical scale sheet (make_scale_sheet.py): two markers on one Letter page, centres exactly baseline_in apart. The detector reads these IDs and uses the known baseline to correct the pose scale."
+  },
+  "note": "marker_in is the outer black ArUco square; card_in is the white card you cut out. Print the PDF at 100% (Actual size, not Fit to page) on US Letter, then measure the 4 in bar with a ruler."
+}
