@@ -78,6 +78,18 @@
   });
   renderer.domElement.addEventListener('pointerdown', () => cancelFly());
   renderer.domElement.addEventListener('wheel', () => cancelFly(), { passive: true });
+  // Touch (F.2): there is no double-click on a touchscreen, so two quick taps in the same spot count as one.
+  let lastTap = null;
+  renderer.domElement.addEventListener('pointerup', (e) => {
+    if (e.pointerType !== 'touch' || !e.isPrimary) return;
+    const now = performance.now();
+    const twice = lastTap && now - lastTap.t < 350 && Math.hypot(e.clientX - lastTap.x, e.clientY - lastTap.y) < 24;
+    if (!twice) { lastTap = { t: now, x: e.clientX, y: e.clientY }; return; }
+    lastTap = null;
+    if (pickAt(e.clientX, e.clientY)) return;          // a box: the box drag owns the pointer
+    const hit = pickSplat(e.clientX, e.clientY);
+    if (hit) startFly(hit);
+  });
 
   window.addEventListener('resize', () => {
     const w = stage.clientWidth || 800;
