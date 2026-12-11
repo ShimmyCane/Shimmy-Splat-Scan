@@ -307,6 +307,7 @@
     }
     $('load-layers').disabled = !on;
     if (touchUI) $('mode-walk').disabled = true;
+    $('walk-help').hidden = touchUI;
     if (on && touchUI) $('mode-hint').textContent = orbitHint();
   }
 
