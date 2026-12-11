@@ -10,6 +10,9 @@
   const { ply, layers, zip, dataset } = MS;
 
   const WALK_SPEED = 1.2, RUN_SPEED = 3.0;
+  // Touch screens (F.2): no double-click, no keys, no pointer lock. Walk needs a keyboard for now.
+  const touchUI = window.matchMedia('(pointer: coarse)').matches;
+  const CLOSE_M = 1.0, FLY_S = 0.6;   // double-click: stop this far short of the point, over this many seconds
   const eyeM = () => MS.settings.eyeHeightM();   // from Settings (default 5 ft 3 in, about 1.6 m)
   const FT_PER_M = 3.28084;
   const PAPER = 0xf4efe6;
@@ -23,6 +26,8 @@
     boxes: [], boxObjs: new Map(), nextBox: 1,
     mode: 'orbit', keys: {}, layerTimer: null, layerRun: 0,
     counts: null,
+    fly: null, lastFly: null, flights: 0,         // double-click flight (F.1)
+    lockTimer: null,                              // walk-mode pointer lock, held back for a double-click
   };
   const tick = () => new Promise((resolve) => setTimeout(resolve, 0));
 
@@ -58,8 +63,34 @@
   const pointer = new PointerLockControls(camera, renderer.domElement);
   pointer.addEventListener('unlock', () => { if (state.mode === 'walk') setMode('orbit'); });
 
-  renderer.domElement.addEventListener('click', () => {
-    if (state.mode === 'walk' && !pointer.isLocked) pointer.lock();
+  // Walk mode: a single click locks the pointer after a short wait. A double-click must not lock it,
+  // because a locked pointer no longer reports where it is on the screen, so the flight would miss.
+  renderer.domElement.addEventListener('click', (e) => {
+    clearTimeout(state.lockTimer);
+    if (state.mode === 'walk' && !pointer.isLocked && e.detail === 1) {
+      state.lockTimer = setTimeout(() => { if (state.mode === 'walk') pointer.lock(); }, 250);
+    }
+  });
+  // F.1: double-click a splat to walk closer. Any press or wheel turn takes control back.
+  renderer.domElement.addEventListener('dblclick', (e) => {
+    clearTimeout(state.lockTimer);
+    if (pickAt(e.clientX, e.clientY)) return;          // a box: the box drag owns the pointer
+    const hit = pickSplat(e.clientX, e.clientY);
+    if (hit) startFly(hit);
+  });
+  renderer.domElement.addEventListener('pointerdown', () => cancelFly());
+  renderer.domElement.addEventListener('wheel', () => cancelFly(), { passive: true });
+  // Touch (F.2): there is no double-click on a touchscreen, so two quick taps in the same spot count as one.
+  let lastTap = null;
+  renderer.domElement.addEventListener('pointerup', (e) => {
+    if (e.pointerType !== 'touch' || !e.isPrimary) return;
+    const now = performance.now();
+    const twice = lastTap && now - lastTap.t < 350 && Math.hypot(e.clientX - lastTap.x, e.clientY - lastTap.y) < 24;
+    if (!twice) { lastTap = { t: now, x: e.clientX, y: e.clientY }; return; }
+    lastTap = null;
+    if (pickAt(e.clientX, e.clientY)) return;          // a box: the box drag owns the pointer
+    const hit = pickSplat(e.clientX, e.clientY);
+    if (hit) startFly(hit);
   });
 
   window.addEventListener('resize', () => {
@@ -94,7 +125,8 @@
     const now = performance.now();
     const dt = Math.min(0.1, (now - lastTime) / 1000);
     lastTime = now;
-    if (state.mode === 'orbit') orbit.update();
+    if (state.fly) stepFly(now);
+    else if (state.mode === 'orbit') orbit.update();
     else walkStep(dt);
     renderer.render(scene, camera);
   });
@@ -102,7 +134,13 @@
   window.addEventListener('keydown', (e) => {
     if (e.target && ['INPUT', 'SELECT', 'TEXTAREA'].includes(e.target.tagName)) return;
     const k = e.key.toLowerCase();
-    if ('wasd'.includes(k) && k.length === 1) state.keys[k] = true;
+    if (e.key === 'Escape' && state.mode === 'walk') { setMode('orbit'); return; }
+    if ('wasd'.includes(k) && k.length === 1) {
+      if (e.ctrlKey || e.metaKey || e.altKey) return;   // leave Ctrl+S and friends alone
+      cancelFly();
+      if (state.mode === 'orbit') setMode('walk');      // W A S D walk at once, as in SuperSplat's fly mode
+      state.keys[k] = true;
+    }
     if (e.key === 'Shift') state.keys.shift = true;
   });
   window.addEventListener('keyup', (e) => {
@@ -119,7 +157,7 @@
       if (state.floorY !== null) camera.position.y = state.floorY + eyeM();
       $('mode-walk').classList.add('primary');
       $('mode-orbit').classList.remove('primary');
-      $('mode-hint').textContent = 'Walk: click the view to look around. W A S D to move, Shift to run. Esc leaves walk mode.';
+      $('mode-hint').textContent = 'Walk: click the view to look around. W A S D to move, Shift to run. Double-click a point to move closer. Esc leaves walk mode.';
     } else {
       if (pointer.isLocked) pointer.unlock();
       camera.getWorldDirection(fwd);
@@ -128,7 +166,7 @@
       orbit.update();
       $('mode-orbit').classList.add('primary');
       $('mode-walk').classList.remove('primary');
-      $('mode-hint').textContent = 'Orbit: drag to turn, wheel to zoom, right-drag to pan.';
+      $('mode-hint').textContent = orbitHint();
     }
   }
   $('mode-orbit').addEventListener('click', () => setMode('orbit'));
@@ -257,11 +295,20 @@
     orbit.update();
   }
 
+  function orbitHint() {
+    return touchUI
+      ? 'Orbit: drag to turn, pinch to zoom, two fingers to pan. Double-tap a point to move closer. Walk needs a keyboard, so it is off on a phone.'
+      : 'Orbit: drag to turn, wheel to zoom, right-drag to pan. Double-click a point to move closer. W A S D to walk.';
+  }
+
   function enableControls(on) {
     for (const id of ['mode-orbit', 'mode-walk', 'reset', 'add-box', 'save-layers', 'export-layers', 'load-layers']) {
       $(id).disabled = !on;
     }
     $('load-layers').disabled = !on;
+    if (touchUI) $('mode-walk').disabled = true;
+    $('walk-help').hidden = touchUI;
+    if (on && touchUI) $('mode-hint').textContent = orbitHint();
   }
 
   // ---------- session (planes and camera path) ----------
@@ -394,6 +441,7 @@
   let drag = null;
 
   function setRayFromEvent(clientX, clientY) {
+    camera.updateMatrixWorld();          // the ray uses the camera's matrix, which only a rendered frame refreshes
     const rect = renderer.domElement.getBoundingClientRect();
     pointerNdc.set(
       ((clientX - rect.left) / rect.width) * 2 - 1,
@@ -411,6 +459,49 @@
     const b = raycaster.intersectObjects(bodies, false)[0];
     if (b) return { kind: 'move', boxId: b.object.userData.boxId };
     return null;
+  }
+
+  // F.1: the splat under the pointer (Spark's SplatMesh gives the hit point; it skips nearly clear splats).
+  function pickSplat(clientX, clientY) {
+    setRayFromEvent(clientX, clientY);
+    const meshes = [state.splat, state.large, state.small].filter((m) => m && m.visible);
+    const hit = raycaster.intersectObjects(meshes, false)[0];
+    return hit ? hit.point.clone() : null;
+  }
+
+  function cancelFly() { state.fly = null; }
+
+  // End CLOSE_M short of the point along the view (or half way, if it is nearer than that).
+  // Orbit mode makes the point the orbit centre. Walk mode keeps the eye height and looks at the point.
+  function startFly(hit) {
+    const from = camera.position.clone();
+    const dir = hit.clone().sub(from);
+    const dist = dir.length();
+    if (dist < 0.05) return;
+    dir.divideScalar(dist);
+    const stop = Math.min(CLOSE_M, dist * 0.5);
+    const to = hit.clone().addScaledVector(dir, -stop);
+    if (state.mode === 'walk') to.y = (state.floorY ?? 0) + eyeM();
+    const q0 = camera.quaternion.clone();
+    const q1 = new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().lookAt(to, hit, camera.up));
+    state.fly = { t0: performance.now(), from, to, fromT: orbit.target.clone(), toT: hit.clone(), q0, q1 };
+    state.lastFly = { hit: [hit.x, hit.y, hit.z], stop };
+    state.flights++;
+  }
+
+  // Smoothstep over FLY_S seconds, timed by the clock (not frames), so a slow renderer still arrives.
+  function stepFly(now) {
+    const f = state.fly;
+    const k = Math.min(1, (now - f.t0) / (FLY_S * 1000));
+    const e = k * k * (3 - 2 * k);
+    camera.position.lerpVectors(f.from, f.to, e);
+    if (state.mode === 'orbit') {
+      orbit.target.lerpVectors(f.fromT, f.toT, e);
+      orbit.update();
+    } else {
+      camera.quaternion.slerpQuaternions(f.q0, f.q1, e);
+    }
+    if (k >= 1) state.fly = null;
   }
 
   // Move the face on one side of the box to where the pointer is. The opposite face stays fixed.
@@ -732,6 +823,9 @@
       return differ;
     },
     camera: () => ({ x: camera.position.x, y: camera.position.y, z: camera.position.z }),
+    lastFly: () => state.lastFly,
+    flights: () => state.flights,
+    flying: () => !!state.fly,
     setCameraPose(x, y, z, lookX, lookY, lookZ) {
       camera.position.set(x, y, z);
       camera.lookAt(lookX, lookY, lookZ);

@@ -467,6 +467,28 @@ Done 2026-12-10, checked in the browser: `node tests/run-viewer-e2e.cjs <splat.p
 
 ---
 
+### [x] F4. Viewer upgrades (F.1) — double-click to walk closer, W A S D from orbit, Escape leaves walk
+
+Status 2026-12-11: built, and the browser test passes headless with the F.1 checks (`tests/run-viewer-e2e.cjs`, synthetic room and session). Not checked on the PC or the phone. Q/E height is not added: it would change the walk's eye-height rule, so that needs a decision first.
+
+**Steps (Claude), done:** double-click picks the splat under the pointer (Spark's raycast) and flies to it, stopping 1 m short (or half way, if nearer). Walk mode keeps the eye height. A single click locks the pointer after 250 ms, and a double-click cancels that lock. W A S D from orbit switch to walk, and Escape leaves walk. Any press or wheel turn cancels a flight.
+
+**Steps (Jimmy):** on the PC, double-click a splat in the viewer and report whether the first double-click flies (the software renderer in the sandbox sometimes needs a second). Check that the flight does not go through walls.
+
+---
+
+### [ ] F5. Viewer on the iPhone (F.2) — both: in the app (0.6.0) and online
+
+Decided 2026-12-11 (Jimmy): the viewer goes in the app, and the online viewer stays on GitHub Pages, because a phone may be slower.
+
+Status: the iOS build passed in CI on 2026-12-11 (run 48825515371), so the app compiles with the viewer. Whether the .ipa contains `WebBundle/viewer.html` is not checked from the sandbox: the artifact download host is blocked by the proxy. Built, not on a phone. (1) `ios/MakeScan/ViewerScreen.swift` shows `web/viewer.html` from the app's `WebBundle` folder, offline, from Home > View a scan. The CI workflow copies `web/` into `ios/WebBundle` before it builds (git-ignored). Compiles only if the CI build is green. (2) The online viewer is unchanged. The phone layout and touch hints are checked in emulation (`tests/run-viewer-phone-e2e.cjs`). The two-tap flight is built but cannot be timed in the sandbox.
+
+Not checked: any of this on a real iPhone. The WebView's file picker, its memory on a large .ply, and WebGL2 in the WebView are all unknown until Jimmy runs it.
+
+**Steps (Jimmy), on the phone:** install 0.6.0 with Sideloadly (`ios/SIDELOAD.md`). Open Home > View a scan. Choose a session zip (or a .ply) from Files. Check: it loads; pinch and drag turn the view; two quick taps on a splat fly to it; Walk is off; the text is readable; the app does not crash on a large file. Report with a screenshot. Then open the online viewer on the phone and check the same things.
+
+---
+
 ## Part G — layers and export
 
 ### [x] G1. Tag large objects with boxes

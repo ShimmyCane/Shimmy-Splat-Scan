@@ -6,6 +6,7 @@ on:
   push:
     paths:
       - "ios/**"
+      - "web/**"
       - ".github/workflows/ios-build.yml"
   workflow_dispatch:
 
@@ -18,6 +19,10 @@ jobs:
         working-directory: ios
     steps:
       - uses: actions/checkout@v4
+      - name: Copy the viewer (web/) into the app
+        run: |
+          rm -rf WebBundle && mkdir -p WebBundle
+          cp -R ../web/. WebBundle/
       - name: Install XcodeGen
         run: brew install xcodegen
       - name: Generate the Xcode project
