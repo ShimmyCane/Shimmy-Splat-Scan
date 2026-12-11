@@ -1,106 +1,94 @@
 import SwiftUI
 
-// First screen the app opens on. Says what the app does and links to each part of the app.
+// First screen the app opens on. Calm and minimal: a short list of the parts of the app, with the main action filled in.
 struct HomeView: View {
     var body: some View {
         ScrollView {
-            VStack(spacing: 12) {
-                AppMark()
-                    .padding(.top, 8)
-
-                Text("Shimmy Splat Scan")
-                    .font(.system(.title, design: .serif).weight(.semibold))
-                    .foregroundStyle(FeedbackStyle.ink)
-
-                VStack(spacing: 8) {
-                    NavigationLink {
-                        CaptureScreen()
-                            .navigationBarTitleDisplayMode(.inline)
-                    } label: {
-                        HomeButton(title: "Start a scan", systemImage: "record.circle", solid: true)
-                    }
-
-                    NavigationLink {
-                        SessionListView()
-                    } label: {
-                        HomeButton(title: "Sessions", systemImage: "list.bullet")
-                    }
-
-                    NavigationLink {
-                        ViewerScreen()
-                    } label: {
-                        HomeButton(title: "View a scan", systemImage: "cube.transparent")
-                    }
-
-                    NavigationLink {
-                        HowItWorksView()
-                    } label: {
-                        HomeButton(title: "How a scan works", systemImage: "list.number")
-                    }
-
-                    NavigationLink {
-                        HelpView()
-                    } label: {
-                        HomeButton(title: "Help", systemImage: "questionmark.circle")
-                    }
-
-                    NavigationLink {
-                        VersionLogView()
-                    } label: {
-                        HomeButton(title: "Version history", systemImage: "clock.arrow.circlepath")
-                    }
+            VStack(spacing: 10) {
+                NavigationLink {
+                    HowItWorksView()
+                } label: {
+                    HomeButton(title: "How a scan works", systemImage: "list.number")
                 }
-                .padding(.horizontal, 20)
+
+                NavigationLink {
+                    CaptureScreen()
+                        .navigationBarTitleDisplayMode(.inline)
+                } label: {
+                    HomeButton(title: "Start a scan", systemImage: "record.circle", primary: true)
+                }
+
+                NavigationLink {
+                    SessionListView()
+                } label: {
+                    HomeButton(title: "Sessions", systemImage: "list.bullet")
+                }
+
+                NavigationLink {
+                    ViewerScreen()
+                } label: {
+                    HomeButton(title: "View a scan", systemImage: "cube.transparent")
+                }
+
+                NavigationLink {
+                    HelpView()
+                } label: {
+                    HomeButton(title: "Help", systemImage: "questionmark.circle")
+                }
+
+                NavigationLink {
+                    VersionLogView()
+                } label: {
+                    HomeButton(title: "Version history", systemImage: "clock.arrow.circlepath")
+                }
 
                 Text("Version \(AppInfo.version) (build \(AppInfo.build))")
-                    .font(.system(.footnote, design: .monospaced))
-                    .foregroundStyle(FeedbackStyle.ink.opacity(0.6))
+                    .font(.footnote)
+                    .foregroundStyle(HomeStyle.muted)
+                    .padding(.top, 12)
                     .padding(.bottom, 8)
             }
+            .padding(.horizontal, 20)
+            .padding(.top, 16)
             .frame(maxWidth: .infinity)
         }
-        .background(FeedbackStyle.paper.ignoresSafeArea())
+        .background(HomeStyle.background.ignoresSafeArea())
         .navigationTitle("Shimmy Splat Scan")
         .navigationBarTitleDisplayMode(.inline)
     }
 }
 
-// Logo: a square with soft edges and the words "Shimmy 3D Scan". Same design as the app icon.
-struct AppMark: View {
-    var body: some View {
-        VStack(spacing: 1) {
-            Text("Shimmy")
-                .font(.system(size: 13, weight: .medium, design: .serif))
-            Text("3D Scan")
-                .font(.system(size: 17, weight: .bold, design: .serif))
-        }
-        .foregroundStyle(FeedbackStyle.paper)
-        .frame(width: 84, height: 84)
-        .background(RoundedRectangle(cornerRadius: 20).fill(FeedbackStyle.ink))
-        .accessibilityLabel("Shimmy 3D Scan logo")
-    }
+// Colours for the home screen only: warm off-white, one teal for the main action, grey text.
+enum HomeStyle {
+    static let background = Color(hex: 0xF7F6F3)
+    static let card = Color(hex: 0xFFFFFF)
+    static let ink = Color(hex: 0x1F2A2E)
+    static let muted = Color(hex: 0x6B7A7F)
+    static let accent = Color(hex: 0x2F5D62)
+    static let onAccent = Color(hex: 0xFFFFFF)
 }
 
 // One button on the home screen. Full width, at least 52 points tall (44 is Apple's minimum for a finger).
 struct HomeButton: View {
     let title: String
     let systemImage: String
-    var solid: Bool = false
+    var primary: Bool = false
 
     var body: some View {
         HStack(spacing: 12) {
             Image(systemName: systemImage)
-                .frame(width: 28)
+                .frame(width: 26)
+                .foregroundStyle(primary ? HomeStyle.onAccent : HomeStyle.accent)
             Text(title)
-                .font(.headline)
+                .font(.body.weight(.medium))
             Spacer()
             Image(systemName: "chevron.right")
                 .font(.footnote)
+                .foregroundStyle(primary ? HomeStyle.onAccent.opacity(0.75) : HomeStyle.muted)
         }
+        .foregroundStyle(primary ? HomeStyle.onAccent : HomeStyle.ink)
         .padding(.horizontal, 16)
         .frame(maxWidth: .infinity, minHeight: 52)
-        .foregroundStyle(solid ? FeedbackStyle.paper : FeedbackStyle.ink)
-        .background(solid ? FeedbackStyle.ink : FeedbackStyle.card)
-        .overlay(Rectangle().stroke(FeedbackStyle.ink, lineWidth: 1.5))
+        .background(RoundedRectangle(cornerRadius: 14).fill(primary ? HomeStyle.accent : HomeStyle.card))
     }
 }
