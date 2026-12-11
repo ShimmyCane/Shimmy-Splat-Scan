@@ -154,13 +154,13 @@ Other open steps are in `todo.md` Part J (J1–J10): first CI run from this repo
 
 ## Current state (2026-12-11)
 
-- **Phone app 0.5.0 (built in CI, not run on a phone):** video sessions and burst photo sessions (spec 1.7). The burst writes one full-size JPEG per photo with its pose, when the phone is steady and has moved.
+- **Phone app 0.1.3, run on Jimmy's phone (2026-12-11):** video sessions and burst photo sessions (spec 1.7). The burst writes one full-size JPEG per photo with its pose, when the phone is steady and has moved.
 - **Intake page (`web/index.html`):** reads video and photo sessions, from a zip or a folder. Checks the files (READY, MISSING, OPTIONAL). Every usable photo becomes a keyframe. The dataset is made from the full-size photos. Tested on synthetic sessions of both kinds.
 - **Viewer (`web/viewer.html`):** walk stays inside the room outline from the session planes. Saved views, save image (PNG), frame rate. Units and walk eye height from Settings.
 - **Page chrome (every page):** page links, a settings button (units, eye height), an instructions page, and a notes form. Notes go to a Supabase notes table (insert only); until it is set up they stay on the computer.
 - **Printed cards (`tools/markers/`):** a Letter PDF of ten ArUco cards, a detector, a scale check, and walk alignment with a merge into one dataset. Tested on synthetic walks only.
 - **Splat cleanup (`tools/splat_cull.py`):** five rules (broken values, transparent, too big, outside the room, isolated), each reported. Never changes the original. Tested on planted splats in the synthetic room; thresholds need checking on a real scan.
-- **Not yet done:** a real burst from the phone; the card and dot review for the poses; a real trained splat through the cleanup; the ±1 inch check against a tape measure.
+- **Not yet done:** the card and dot review for the poses; a real trained splat through the cleanup; the ±1 inch check against a tape measure.
 
 ## Current state (2026-12-10)
 
