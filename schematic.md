@@ -139,6 +139,8 @@ Order of work: A, B and C are done. Then D.0 (printed cards), D.1–D.3 (drift),
   - **D.3 Sync to Supabase over Wi-Fi (alternative to the file share):** not yet. Proposed, not approved. The privacy rule says sessions are never sent, so this needs Jimmy's approval first.
 - **E. Pipeline proof:** done. Brush run by hand; decides whether drift is a problem.
   - **E.1 Splat cleanup:** not yet. The tool exists (`tools/splat_cull.py`) but has not run on a real trained splat.
+  - **E.2 gsplat (second trainer):** set up, not run. `tools/gsplat/` pins gsplat 1.5.3 (Apache-2.0). It reads a COLMAP folder from our dataset. Needs Jimmy's PC run.
+  - **E.3 LichtFeld Studio (third trainer):** set up, not built. `tools/lichtfeld/` pins v0.5.4.3 (GPLv3 or later). Needs Jimmy's build and run.
 - **F. Standalone viewer:** built, tested headless. Vendored splat renderer, orbit and walk. The first place results are opened (v1.6).
   - **F.1 Upgrade the viewer:** not yet. Pan, keyboard walk, and click to walk closer, as in modern viewers. Check a few modern versions first.
   - **F.2 Access the viewer on the iPhone:** not yet. The first wording was "embed the viewer in the phone app"; the second was "access it on iPhone". Choose between embedding and opening it in the phone's browser.
@@ -204,4 +206,5 @@ Other open steps are in `todo.md` Part J (J1–J10): first CI run from this repo
 - 2026-12-11: notes go to the Architecture Supabase project (`makescan_notes`, insert only, approved by Jimmy). The Family project is not used.
 - 2026-12-11: splat cleanup has five rules, each reported. The thresholds are defaults for review.
 - 2026-12-11: milestones re-lettered. Status as reported by Jimmy: A, B, C, C.1, D, E, F base, G done. Printed cards (D.0), drift clean-up (D.1–D.2), splat cleanup (E.1) and viewer upgrades (F.1–F.2) not yet.
+- 2026-12-11: second and third trainers set up for the PC, not run: gsplat 1.5.3 (Apache-2.0, `tools/gsplat/`) and LichtFeld Studio v0.5.4.3 (GPLv3 or later, `tools/lichtfeld/`). Both read the COLMAP folder from `tools/makescan_to_colmap.py`. Nothing trained in the sandbox (no GPU).
 - 2026-12-11 (proposed, not approved): D.3 (sync sessions to Supabase over Wi-Fi) and H.2 (upload trained results to the database). Both conflict with the privacy rule, which allows Supabase for notes only. Needs Jimmy's approval before any work.

@@ -248,7 +248,11 @@
       </ul>
     </li>
     <li class="done"><span class="pill done">Done</span><strong>E. Pipeline proof:</strong> Brush run by hand. Decides whether drift is a problem.
-      <ul class="clean"><li class="todo"><span class="pill todo">Not yet</span><strong>E.1 Splat cleanup.</strong> The tool exists (<code>tools/splat_cull.py</code>) but has not run on a real trained splat.</li></ul>
+      <ul class="clean">
+        <li class="todo"><span class="pill todo">Not yet</span><strong>E.1 Splat cleanup.</strong> The tool exists (<code>tools/splat_cull.py</code>) but has not run on a real trained splat.</li>
+        <li class="partial"><span class="pill partial">Set up</span><strong>E.2 gsplat (second trainer).</strong> <code>tools/gsplat/</code> pins gsplat 1.5.3 (Apache-2.0) and reads a COLMAP folder from our dataset. Not run; needs Jimmy's PC run.</li>
+        <li class="partial"><span class="pill partial">Set up</span><strong>E.3 LichtFeld Studio (third trainer).</strong> <code>tools/lichtfeld/</code> pins v0.5.4.3 (GPLv3 or later). Not built; needs Jimmy's build and run.</li>
+      </ul>
     </li>
     <li class="done"><span class="pill done">Built</span><strong>F. Standalone viewer:</strong> orbit, walk (inside the room), saved views, layers. Tested headless.
       <ul class="clean">
@@ -324,6 +328,7 @@
       <tr><td>2026-12-11</td><td>Notes go to the Architecture Supabase project (<code>makescan_notes</code>, insert only, approved by Jimmy). The Family project is not used.</td></tr>
       <tr><td>2026-12-11</td><td>Splat cleanup has five rules, each reported. The thresholds are defaults for review.</td></tr>
       <tr><td>2026-12-11</td><td>Milestones re-lettered. Printed cards are D.0 (before D.1, which uses them); splat cleanup is E.1.</td></tr>
+      <tr><td>2026-12-11</td><td>Second and third trainers set up for the PC, not run: gsplat 1.5.3 (Apache-2.0) and LichtFeld Studio v0.5.4.3 (GPLv3 or later). Nothing trained in the sandbox.</td></tr>
       <tr><td>2026-12-11 (proposed)</td><td>D.3 (sync sessions to Supabase over Wi-Fi) and H.2 (upload trained results). Both conflict with the privacy rule, which allows Supabase for notes only. Not approved; needs Jimmy's approval.</td></tr>
     </tbody>
   </table>

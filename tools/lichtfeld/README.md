@@ -81,13 +81,13 @@ The output folder has `images\` and `sparse\0\` with the three text files. The c
 
 ## Command-line training (for later)
 
-The docs show this form. Paths are examples:
+The wrapper finds the built executable and runs the documented form. It is `tools\lichtfeld\run.ps1`, and it needs a COLMAP folder (below), not the dataset folder:
 
 ```bash
-LichtFeld-Studio.exe -d C:\MakeScan\datasets\<dataset folder> -o C:\MakeScan\results\lichtfeld --headless --export ply
+powershell -ExecutionPolicy Bypass -File "tools\lichtfeld\run.ps1" -Data "C:\MakeScan\colmap\<session>" -Out "C:\MakeScan\results\lichtfeld\<session>"
 ```
 
-The docs say `--headless --export ply` writes a splat PLY from the command line. That's the CLI export we'd use. It needs a COLMAP dataset, see below.
+The docs say `--headless --export ply` writes a splat PLY from the command line. That's the CLI export we'd use. It needs a COLMAP dataset, see below. The wrapper was written and **not run**. Its exe lookup assumes the `build-windows-release` folder from the build steps above.
 
 ## Known build problems (from the older wiki's troubleshooting)
 
