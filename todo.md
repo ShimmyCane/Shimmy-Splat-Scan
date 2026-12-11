@@ -467,6 +467,16 @@ Done 2026-12-10, checked in the browser: `node tests/run-viewer-e2e.cjs <splat.p
 
 ---
 
+### [x] F4. Viewer upgrades (F.1) — double-click to walk closer, W A S D from orbit, Escape leaves walk
+
+Status 2026-12-11: built, and the browser test passes headless with the F.1 checks (`tests/run-viewer-e2e.cjs`, synthetic room and session). Not checked on the PC or the phone. Q/E height is not added: it would change the walk's eye-height rule, so that needs a decision first.
+
+**Steps (Claude), done:** double-click picks the splat under the pointer (Spark's raycast) and flies to it, stopping 1 m short (or half way, if nearer). Walk mode keeps the eye height. A single click locks the pointer after 250 ms, and a double-click cancels that lock. W A S D from orbit switch to walk, and Escape leaves walk. Any press or wheel turn cancels a flight.
+
+**Steps (Jimmy):** on the PC, double-click a splat in the viewer and report whether the first double-click flies (the software renderer in the sandbox sometimes needs a second). Check that the flight does not go through walls.
+
+---
+
 ## Part G — layers and export
 
 ### [x] G1. Tag large objects with boxes
