@@ -143,7 +143,7 @@ Order of work: A, B and C are done. Then D.0 (printed cards), D.1–D.3 (drift),
   - **E.3 LichtFeld Studio (third trainer):** set up, not built. `tools/lichtfeld/` pins v0.5.4.3 (GPLv3 or later). Needs Jimmy's build and run.
 - **F. Standalone viewer:** built, tested headless. Vendored splat renderer, orbit and walk. The first place results are opened (v1.6).
   - **F.1 Upgrade the viewer:** built, tested headless on the synthetic splat. Double-click a splat to walk closer (it stops 1 m short). W A S D from orbit go to walk, and Escape leaves it. Pan was already there. Q/E height not added: it would change the walk's eye-height rule. Not checked on the PC or the phone.
-  - **F.2 Access the viewer on the iPhone:** partly built. On a phone the page fits the screen, the hints say double-tap, and Walk is off (it needs a keyboard). Tested in phone emulation (iPhone XR and 375 x 667). The two-tap flight is built but not checked on a phone. Still to decide: embed the viewer in the app (offline, private, needs a Swift change and CI), or host it on GitHub Pages (a public site, and Pages is not on yet), or both.
+  - **F.2 Access the viewer on the iPhone:** both, as Jimmy chose on 2026-12-11. (1) The viewer is built into the app (0.6.0, Home > View a scan), so it works offline. The app build compiles in CI, which is the only check so far; not run on a phone. (2) The online viewer stays on GitHub Pages, for a faster device. Phone layout tested in emulation; the two-tap flight is not checked on a phone.
 - **G. Layers and export:** built, tested headless. Planes plus boxes, split, export.
 - **H. Training inside the page:** not done.
   - **H.1 Train inside the page:** not yet.
@@ -208,5 +208,6 @@ Other open steps are in `todo.md` Part J (J1–J10): first CI run from this repo
 - 2026-12-11: milestones re-lettered. Status as reported by Jimmy: A, B, C, C.1, D, E, F base, G done. Printed cards (D.0), drift clean-up (D.1–D.2), splat cleanup (E.1) and viewer upgrades (F.1–F.2) not yet.
 - 2026-12-11: second and third trainers set up for the PC, not run: gsplat 1.5.3 (Apache-2.0, `tools/gsplat/`) and LichtFeld Studio v0.5.4.3 (GPLv3 or later, `tools/lichtfeld/`). Both read the COLMAP folder from `tools/makescan_to_colmap.py`. Nothing trained in the sandbox (no GPU).
 - 2026-12-11: app version is 0.5.0 (build 5). The next app version is 0.6.0.
+- 2026-12-11 (F.2): the viewer goes in the app (0.6.0) and the online viewer stays, since a phone may be slower. Jimmy chose both.
 - 2026-12-11 (F.1): double-click to walk closer, W A S D from orbit, Escape leaves walk. Q/E height not added, pending a decision on the walk's eye-height rule.
 - 2026-12-11 (proposed, not approved): D.3 (sync sessions to Supabase over Wi-Fi) and H.2 (upload trained results to the database). Both conflict with the privacy rule, which allows Supabase for notes only. Needs Jimmy's approval before any work.

@@ -12,10 +12,19 @@ struct VersionEntry: Identifiable {
 
 // Keep `version` and `build` in step with MARKETING_VERSION and CURRENT_PROJECT_VERSION in project.yml.
 enum AppInfo {
-    static let version = "0.5.0"
-    static let build = "5"
+    static let version = "0.6.0"
+    static let build = "6"
 
     static let versionLog: [VersionEntry] = [
+        VersionEntry(
+            version: "0.6.0",
+            build: "6",
+            date: "2026-12-11",
+            notes: [
+                "Viewer in the app: View a scan on Home. Choose a session zip or a .ply from Files and view it offline",
+                "Viewer on a phone: the page fits the screen. Walk needs a keyboard, so it is off on a phone",
+                "Viewer: double-click (PC) or two taps (phone) to move closer to a point; W A S D walk from orbit (PC)",
+            ]),
         VersionEntry(
             version: "0.5.0",
             build: "5",

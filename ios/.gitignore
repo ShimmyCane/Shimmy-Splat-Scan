@@ -5,3 +5,5 @@ xcuserdata/
 Generated/
 *.ipa
 Payload/
+# Copy of the repo's web/ folder, made by CI before the build (see .github/workflows/ios-build.yml)
+WebBundle/

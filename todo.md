@@ -477,13 +477,15 @@ Status 2026-12-11: built, and the browser test passes headless with the F.1 chec
 
 ---
 
-### [ ] F5. Viewer on the iPhone (F.2) — partly built, phone not checked
+### [ ] F5. Viewer on the iPhone (F.2) — both: in the app (0.6.0) and online
 
-Status 2026-12-11: the viewer fits a phone screen (iPhone XR and 375 x 667 emulation), its hints say double-tap, and Walk is off on a touch screen because it needs a keyboard. Checked with `tests/run-viewer-phone-e2e.cjs` (emulated phones, not a real one). Not built: the two-tap flight is built but cannot be timed in the sandbox, so it is not checked. Walk on a phone needs an on-screen pad; not started.
+Decided 2026-12-11 (Jimmy): the viewer goes in the app, and the online viewer stays on GitHub Pages, because a phone may be slower.
 
-**Decision needed (Jimmy):** how the phone gets the viewer. (a) Embed it in the iPhone app: offline and private, needs a Swift change that CI compiles, and a device check. (b) Host it on GitHub Pages: a public site, Pages is not on yet (J2), and the zip still never leaves the phone. (c) Both. Claude will not turn on Pages without an explicit yes.
+Status: built, not on a phone. (1) `ios/MakeScan/ViewerScreen.swift` shows `web/viewer.html` from the app's `WebBundle` folder, offline, from Home > View a scan. The CI workflow copies `web/` into `ios/WebBundle` before it builds (git-ignored). Compiles only if the CI build is green. (2) The online viewer is unchanged. The phone layout and touch hints are checked in emulation (`tests/run-viewer-phone-e2e.cjs`). The two-tap flight is built but cannot be timed in the sandbox.
 
-**Steps (Jimmy), on a phone:** open the viewer (however it is reached), load a splat, and check: it fits the screen; pinch and drag turn the view; two quick taps on a splat fly to it; the Walk button is off; the text is readable. Report what you see, with a screenshot.
+Not checked: any of this on a real iPhone. The WebView's file picker, its memory on a large .ply, and WebGL2 in the WebView are all unknown until Jimmy runs it.
+
+**Steps (Jimmy), on the phone:** install 0.6.0 with Sideloadly (`ios/SIDELOAD.md`). Open Home > View a scan. Choose a session zip (or a .ply) from Files. Check: it loads; pinch and drag turn the view; two quick taps on a splat fly to it; Walk is off; the text is readable; the app does not crash on a large file. Report with a screenshot. Then open the online viewer on the phone and check the same things.
 
 ---
 

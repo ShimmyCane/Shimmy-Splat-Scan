@@ -257,7 +257,7 @@
     <li class="done"><span class="pill done">Built</span><strong>F. Standalone viewer:</strong> orbit, walk (inside the room), saved views, layers. Tested headless.
       <ul class="clean">
         <li class="done"><span class="pill done">Built</span><strong>F.1 Upgrade the viewer.</strong> Double-click a splat to walk closer (stops 1 m short). W A S D from orbit go to walk; Escape leaves. Pan was already there. Tested headless on the synthetic splat. Not checked on the PC or phone.</li>
-        <li class="partial"><span class="pill partial">Partly built</span><strong>F.2 Access the viewer on the iPhone.</strong> On a phone the page fits the screen and Walk is off (it needs a keyboard). Tested in phone emulation only. The two-tap flight is not checked on a phone. Still to decide: embed in the app, host on GitHub Pages, or both.</li>
+        <li class="partial"><span class="pill partial">Built, not on a phone</span><strong>F.2 Access the viewer on the iPhone.</strong> Both: the viewer inside the app (0.6.0, View a scan on Home, offline) and the online viewer, which stays. The app build compiles in CI; not run on a phone. The two-tap flight is not checked on a phone.</li>
       </ul>
     </li>
     <li class="done"><span class="pill done">Built</span><strong>G. Layers and export:</strong> planes and boxes, split, export. Tested headless.</li>
@@ -330,6 +330,7 @@
       <tr><td>2026-12-11</td><td>Milestones re-lettered. Printed cards are D.0 (before D.1, which uses them); splat cleanup is E.1.</td></tr>
       <tr><td>2026-12-11</td><td>Second and third trainers set up for the PC, not run: gsplat 1.5.3 (Apache-2.0) and LichtFeld Studio v0.5.4.3 (GPLv3 or later). Nothing trained in the sandbox.</td></tr>
       <tr><td>2026-12-11</td><td>App version is 0.5.0 (build 5). The next app version is 0.6.0.</td></tr>
+      <tr><td>2026-12-11 (F.2)</td><td>The viewer goes in the app (0.6.0) and the online viewer stays, since a phone may be slower. Both, as Jimmy chose.</td></tr>
       <tr><td>2026-12-11 (F.1)</td><td>Double-click to walk closer; W A S D from orbit; Escape leaves walk. Q/E height not added, pending a decision on the walk's eye-height rule.</td></tr>
       <tr><td>2026-12-11 (proposed)</td><td>D.3 (sync sessions to Supabase over Wi-Fi) and H.2 (upload trained results). Both conflict with the privacy rule, which allows Supabase for notes only. Not approved; needs Jimmy's approval.</td></tr>
     </tbody>

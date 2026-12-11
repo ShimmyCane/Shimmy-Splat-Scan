@@ -33,6 +33,12 @@ struct HomeView: View {
                     }
 
                     NavigationLink {
+                        ViewerScreen()
+                    } label: {
+                        HomeButton(title: "View a scan", systemImage: "cube.transparent")
+                    }
+
+                    NavigationLink {
                         HowItWorksView()
                     } label: {
                         HomeButton(title: "How a scan works", systemImage: "list.number")
