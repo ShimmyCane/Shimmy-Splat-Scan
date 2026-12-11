@@ -248,7 +248,11 @@
       </ul>
     </li>
     <li class="done"><span class="pill done">Done</span><strong>E. Pipeline proof:</strong> Brush run by hand. Decides whether drift is a problem.
-      <ul class="clean"><li class="todo"><span class="pill todo">Not yet</span><strong>E.1 Splat cleanup.</strong> The tool exists (<code>tools/splat_cull.py</code>) but has not run on a real trained splat.</li></ul>
+      <ul class="clean">
+        <li class="todo"><span class="pill todo">Not yet</span><strong>E.1 Splat cleanup.</strong> The tool exists (<code>tools/splat_cull.py</code>) but has not run on a real trained splat.</li>
+        <li class="partial"><span class="pill partial">Set up</span><strong>E.2 gsplat (second trainer).</strong> <code>tools/gsplat/</code> pins gsplat 1.5.3 (Apache-2.0) and reads a COLMAP folder from our dataset. Not run; needs Jimmy's PC run.</li>
+        <li class="partial"><span class="pill partial">Set up</span><strong>E.3 LichtFeld Studio (third trainer).</strong> <code>tools/lichtfeld/</code> pins v0.5.4.3 (GPLv3 or later). Not built; needs Jimmy's build and run.</li>
+      </ul>
     </li>
     <li class="done"><span class="pill done">Built</span><strong>F. Standalone viewer:</strong> orbit, walk (inside the room), saved views, layers. Tested headless.
       <ul class="clean">
@@ -270,13 +274,13 @@
 <section class="card">
   <h2>Current state (2026-12-11)</h2>
   <ul class="clean">
-    <li class="partial"><strong>Phone app 0.5.0</strong> (built in CI, not run on a phone): video sessions and burst photo sessions.</li>
+    <li class="done"><strong>Phone app 0.1.3</strong>, run on Jimmy's phone (2026-12-11): video sessions and burst photo sessions.</li>
     <li class="done"><strong>Intake page</strong> (<a href="web/index.html">Load and check</a>): reads video and photo sessions from a zip or a folder, checks the files (READY, MISSING, OPTIONAL), makes the dataset from the full-size photos for bursts.</li>
     <li class="done"><strong>Viewer</strong> (<a href="web/viewer.html">Viewer</a>): walk stays inside the room outline; saved views; PNG; frame rate; units and walk eye height from Settings.</li>
     <li class="done"><strong>Every page:</strong> page links, a settings button, the <a href="web/instructions.html">instructions</a>, and a notes form. Notes go to a Supabase notes table (insert only); until it is set up they stay on the computer.</li>
     <li class="partial"><strong>Printed cards</strong> (<code>tools/markers/</code>): a Letter PDF of ten ArUco cards, a detector, a scale check, and walk alignment. Synthetic walks only.</li>
     <li class="partial"><strong>Splat cleanup</strong> (<code>tools/splat_cull.py</code>): five reported rules; never changes the original.</li>
-    <li class="warn"><strong>Not yet done:</strong> a real burst from the phone; the card and dot review for the poses; a real trained splat through the cleanup; the ±1 inch check against a tape measure.</li>
+    <li class="warn"><strong>Not yet done:</strong> the card and dot review for the poses; a real trained splat through the cleanup; the ±1 inch check against a tape measure.</li>
   </ul>
 </section>
 
@@ -324,6 +328,7 @@
       <tr><td>2026-12-11</td><td>Notes go to the Architecture Supabase project (<code>makescan_notes</code>, insert only, approved by Jimmy). The Family project is not used.</td></tr>
       <tr><td>2026-12-11</td><td>Splat cleanup has five rules, each reported. The thresholds are defaults for review.</td></tr>
       <tr><td>2026-12-11</td><td>Milestones re-lettered. Printed cards are D.0 (before D.1, which uses them); splat cleanup is E.1.</td></tr>
+      <tr><td>2026-12-11</td><td>Second and third trainers set up for the PC, not run: gsplat 1.5.3 (Apache-2.0) and LichtFeld Studio v0.5.4.3 (GPLv3 or later). Nothing trained in the sandbox.</td></tr>
       <tr><td>2026-12-11 (proposed)</td><td>D.3 (sync sessions to Supabase over Wi-Fi) and H.2 (upload trained results). Both conflict with the privacy rule, which allows Supabase for notes only. Not approved; needs Jimmy's approval.</td></tr>
     </tbody>
   </table>

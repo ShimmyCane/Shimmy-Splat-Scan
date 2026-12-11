@@ -139,6 +139,8 @@ Order of work: A, B and C are done. Then D.0 (printed cards), D.1–D.3 (drift),
   - **D.3 Sync to Supabase over Wi-Fi (alternative to the file share):** not yet. Proposed, not approved. The privacy rule says sessions are never sent, so this needs Jimmy's approval first.
 - **E. Pipeline proof:** done. Brush run by hand; decides whether drift is a problem.
   - **E.1 Splat cleanup:** not yet. The tool exists (`tools/splat_cull.py`) but has not run on a real trained splat.
+  - **E.2 gsplat (second trainer):** set up, not run. `tools/gsplat/` pins gsplat 1.5.3 (Apache-2.0). It reads a COLMAP folder from our dataset. Needs Jimmy's PC run.
+  - **E.3 LichtFeld Studio (third trainer):** set up, not built. `tools/lichtfeld/` pins v0.5.4.3 (GPLv3 or later). Needs Jimmy's build and run.
 - **F. Standalone viewer:** built, tested headless. Vendored splat renderer, orbit and walk. The first place results are opened (v1.6).
   - **F.1 Upgrade the viewer:** not yet. Pan, keyboard walk, and click to walk closer, as in modern viewers. Check a few modern versions first.
   - **F.2 Access the viewer on the iPhone:** not yet. The first wording was "embed the viewer in the phone app"; the second was "access it on iPhone". Choose between embedding and opening it in the phone's browser.
@@ -152,13 +154,13 @@ Other open steps are in `todo.md` Part J (J1–J10): first CI run from this repo
 
 ## Current state (2026-12-11)
 
-- **Phone app 0.5.0 (built in CI, not run on a phone):** video sessions and burst photo sessions (spec 1.7). The burst writes one full-size JPEG per photo with its pose, when the phone is steady and has moved.
+- **Phone app 0.1.3, run on Jimmy's phone (2026-12-11):** video sessions and burst photo sessions (spec 1.7). The burst writes one full-size JPEG per photo with its pose, when the phone is steady and has moved.
 - **Intake page (`web/index.html`):** reads video and photo sessions, from a zip or a folder. Checks the files (READY, MISSING, OPTIONAL). Every usable photo becomes a keyframe. The dataset is made from the full-size photos. Tested on synthetic sessions of both kinds.
 - **Viewer (`web/viewer.html`):** walk stays inside the room outline from the session planes. Saved views, save image (PNG), frame rate. Units and walk eye height from Settings.
 - **Page chrome (every page):** page links, a settings button (units, eye height), an instructions page, and a notes form. Notes go to a Supabase notes table (insert only); until it is set up they stay on the computer.
 - **Printed cards (`tools/markers/`):** a Letter PDF of ten ArUco cards, a detector, a scale check, and walk alignment with a merge into one dataset. Tested on synthetic walks only.
 - **Splat cleanup (`tools/splat_cull.py`):** five rules (broken values, transparent, too big, outside the room, isolated), each reported. Never changes the original. Tested on planted splats in the synthetic room; thresholds need checking on a real scan.
-- **Not yet done:** a real burst from the phone; the card and dot review for the poses; a real trained splat through the cleanup; the ±1 inch check against a tape measure.
+- **Not yet done:** the card and dot review for the poses; a real trained splat through the cleanup; the ±1 inch check against a tape measure.
 
 ## Current state (2026-12-10)
 
@@ -204,4 +206,5 @@ Other open steps are in `todo.md` Part J (J1–J10): first CI run from this repo
 - 2026-12-11: notes go to the Architecture Supabase project (`makescan_notes`, insert only, approved by Jimmy). The Family project is not used.
 - 2026-12-11: splat cleanup has five rules, each reported. The thresholds are defaults for review.
 - 2026-12-11: milestones re-lettered. Status as reported by Jimmy: A, B, C, C.1, D, E, F base, G done. Printed cards (D.0), drift clean-up (D.1–D.2), splat cleanup (E.1) and viewer upgrades (F.1–F.2) not yet.
+- 2026-12-11: second and third trainers set up for the PC, not run: gsplat 1.5.3 (Apache-2.0, `tools/gsplat/`) and LichtFeld Studio v0.5.4.3 (GPLv3 or later, `tools/lichtfeld/`). Both read the COLMAP folder from `tools/makescan_to_colmap.py`. Nothing trained in the sandbox (no GPU).
 - 2026-12-11 (proposed, not approved): D.3 (sync sessions to Supabase over Wi-Fi) and H.2 (upload trained results to the database). Both conflict with the privacy rule, which allows Supabase for notes only. Needs Jimmy's approval before any work.

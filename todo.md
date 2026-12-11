@@ -408,6 +408,30 @@ Status 2026-12-11: the guide is written. `documents/` (not in git) holds trained
 
 ---
 
+### [ ] E2. gsplat, second trainer — `tools/gsplat/` (set up, not run)
+
+Status 2026-12-11: `setup.ps1`, `run.ps1` and the README are written and pinned to `gsplat==1.5.3` (PyPI) and tag `v1.5.3` (not checked from the sandbox). The COLMAP input is checked on the synthetic dataset (`tests/colmap-check.py` passes). No GPU in the sandbox, and no PowerShell, so the scripts have not been run.
+
+**Steps (Claude), done:** pinned gsplat (licence Apache-2.0 checked in its LICENSE file); wrote the setup and run scripts; wrote the README with what is not settled.
+
+**Steps (Jimmy):**
+1. Run `tools\gsplat\setup.ps1`. Report the output, especially the tag check and the CUDA line.
+2. Make a COLMAP folder from the D1 dataset with `tools\makescan_to_colmap.py`, and run `tests\colmap-check.py` on it.
+3. Run `tools\gsplat\run.ps1` on the same dataset as E1. Start with `-Steps 7000`. Report the training time, the final PSNR, SSIM and LPIPS, a screenshot, and any doubled walls.
+4. If a flag is rejected, run `python src\examples\simple_trainer.py default --help` and report the names it shows.
+
+**Decision after E2:** compare with Brush (E1) on the same data. Gsplat's COLMAP reader may need a binary writer; if so, record that as a new item.
+
+### [ ] E3. LichtFeld Studio, third trainer — `tools/lichtfeld/` (set up, not built)
+
+Status 2026-12-11: the setup script was already in place (pinned `v0.5.4.3`). `tools/lichtfeld/run.ps1` is written. Not built, not run. Licence is GPLv3 or later: fine for training on this PC; check before sharing any binary.
+
+**Steps (Jimmy):**
+1. Build LichtFeld from `tools\lichtfeld\README.md`, and report each build problem (the README lists the known ones).
+2. Run `tools\lichtfeld\run.ps1` on the same COLMAP folder as E2. Report the training time, the splat count, a screenshot, and any doubled walls.
+
+**Decision after E3:** keep the trainer that trains best on our data, and record it in `schematic.md`.
+
 ## Part F — standalone splat viewer (after E; v1.6 answer 3)
 
 Jimmy chose a standalone viewer as the first place results are opened. In the v1.7 order it comes after the Brush proof (E), so it can be checked on a real splat as well as the synthetic one from F2. If Jimmy asks for it earlier, it can start any time after B, because F2's synthetic splat needs no real capture.

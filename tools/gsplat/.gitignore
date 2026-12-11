@@ -1,0 +1,3 @@
+# gsplat (Apache-2.0). The Python venv and the cloned source are not part of this repo.
+/venv/
+/src/
