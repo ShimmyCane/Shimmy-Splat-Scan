@@ -154,7 +154,7 @@ Other open steps are in `todo.md` Part J (J1–J10): first CI run from this repo
 
 ## Current state (2026-12-11)
 
-- **Phone app 0.1.3, run on Jimmy's phone (2026-12-11):** video sessions and burst photo sessions (spec 1.7). The burst writes one full-size JPEG per photo with its pose, when the phone is steady and has moved.
+- **Phone app 0.5.0, run on Jimmy's phone (2026-12-11):** video sessions and burst photo sessions (spec 1.7). The burst writes one full-size JPEG per photo with its pose, when the phone is steady and has moved.
 - **Intake page (`web/index.html`):** reads video and photo sessions, from a zip or a folder. Checks the files (READY, MISSING, OPTIONAL). Every usable photo becomes a keyframe. The dataset is made from the full-size photos. Tested on synthetic sessions of both kinds.
 - **Viewer (`web/viewer.html`):** walk stays inside the room outline from the session planes. Saved views, save image (PNG), frame rate. Units and walk eye height from Settings.
 - **Page chrome (every page):** page links, a settings button (units, eye height), an instructions page, and a notes form. Notes go to a Supabase notes table (insert only); until it is set up they stay on the computer.
@@ -207,4 +207,5 @@ Other open steps are in `todo.md` Part J (J1–J10): first CI run from this repo
 - 2026-12-11: splat cleanup has five rules, each reported. The thresholds are defaults for review.
 - 2026-12-11: milestones re-lettered. Status as reported by Jimmy: A, B, C, C.1, D, E, F base, G done. Printed cards (D.0), drift clean-up (D.1–D.2), splat cleanup (E.1) and viewer upgrades (F.1–F.2) not yet.
 - 2026-12-11: second and third trainers set up for the PC, not run: gsplat 1.5.3 (Apache-2.0, `tools/gsplat/`) and LichtFeld Studio v0.5.4.3 (GPLv3 or later, `tools/lichtfeld/`). Both read the COLMAP folder from `tools/makescan_to_colmap.py`. Nothing trained in the sandbox (no GPU).
+- 2026-12-11: app version is 0.5.0 (build 5). The next app version is 0.6.0.
 - 2026-12-11 (proposed, not approved): D.3 (sync sessions to Supabase over Wi-Fi) and H.2 (upload trained results to the database). Both conflict with the privacy rule, which allows Supabase for notes only. Needs Jimmy's approval before any work.
