@@ -477,6 +477,16 @@ Status 2026-12-11: built, and the browser test passes headless with the F.1 chec
 
 ---
 
+### [ ] F5. Viewer on the iPhone (F.2) — partly built, phone not checked
+
+Status 2026-12-11: the viewer fits a phone screen (iPhone XR and 375 x 667 emulation), its hints say double-tap, and Walk is off on a touch screen because it needs a keyboard. Checked with `tests/run-viewer-phone-e2e.cjs` (emulated phones, not a real one). Not built: the two-tap flight is built but cannot be timed in the sandbox, so it is not checked. Walk on a phone needs an on-screen pad; not started.
+
+**Decision needed (Jimmy):** how the phone gets the viewer. (a) Embed it in the iPhone app: offline and private, needs a Swift change that CI compiles, and a device check. (b) Host it on GitHub Pages: a public site, Pages is not on yet (J2), and the zip still never leaves the phone. (c) Both. Claude will not turn on Pages without an explicit yes.
+
+**Steps (Jimmy), on a phone:** open the viewer (however it is reached), load a splat, and check: it fits the screen; pinch and drag turn the view; two quick taps on a splat fly to it; the Walk button is off; the text is readable. Report what you see, with a screenshot.
+
+---
+
 ## Part G — layers and export
 
 ### [x] G1. Tag large objects with boxes

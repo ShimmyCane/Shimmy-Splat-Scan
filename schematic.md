@@ -143,7 +143,7 @@ Order of work: A, B and C are done. Then D.0 (printed cards), D.1–D.3 (drift),
   - **E.3 LichtFeld Studio (third trainer):** set up, not built. `tools/lichtfeld/` pins v0.5.4.3 (GPLv3 or later). Needs Jimmy's build and run.
 - **F. Standalone viewer:** built, tested headless. Vendored splat renderer, orbit and walk. The first place results are opened (v1.6).
   - **F.1 Upgrade the viewer:** built, tested headless on the synthetic splat. Double-click a splat to walk closer (it stops 1 m short). W A S D from orbit go to walk, and Escape leaves it. Pan was already there. Q/E height not added: it would change the walk's eye-height rule. Not checked on the PC or the phone.
-  - **F.2 Access the viewer on the iPhone:** not yet. The first wording was "embed the viewer in the phone app"; the second was "access it on iPhone". Choose between embedding and opening it in the phone's browser.
+  - **F.2 Access the viewer on the iPhone:** partly built. On a phone the page fits the screen, the hints say double-tap, and Walk is off (it needs a keyboard). Tested in phone emulation (iPhone XR and 375 x 667). The two-tap flight is built but not checked on a phone. Still to decide: embed the viewer in the app (offline, private, needs a Swift change and CI), or host it on GitHub Pages (a public site, and Pages is not on yet), or both.
 - **G. Layers and export:** built, tested headless. Planes plus boxes, split, export.
 - **H. Training inside the page:** not done.
   - **H.1 Train inside the page:** not yet.
