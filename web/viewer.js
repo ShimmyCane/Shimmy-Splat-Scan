@@ -10,6 +10,8 @@
   const { ply, layers, zip, dataset } = MS;
 
   const WALK_SPEED = 1.2, RUN_SPEED = 3.0;
+  // Touch screens (F.2): no double-click, no keys, no pointer lock. Walk needs a keyboard for now.
+  const touchUI = window.matchMedia('(pointer: coarse)').matches;
   const CLOSE_M = 1.0, FLY_S = 0.6;   // double-click: stop this far short of the point, over this many seconds
   const eyeM = () => MS.settings.eyeHeightM();   // from Settings (default 5 ft 3 in, about 1.6 m)
   const FT_PER_M = 3.28084;
@@ -164,7 +166,7 @@
       orbit.update();
       $('mode-orbit').classList.add('primary');
       $('mode-walk').classList.remove('primary');
-      $('mode-hint').textContent = 'Orbit: drag to turn, wheel to zoom, right-drag to pan. Double-click a point to move closer. W A S D to walk.';
+      $('mode-hint').textContent = orbitHint();
     }
   }
   $('mode-orbit').addEventListener('click', () => setMode('orbit'));
@@ -293,11 +295,19 @@
     orbit.update();
   }
 
+  function orbitHint() {
+    return touchUI
+      ? 'Orbit: drag to turn, pinch to zoom, two fingers to pan. Double-tap a point to move closer. Walk needs a keyboard, so it is off on a phone.'
+      : 'Orbit: drag to turn, wheel to zoom, right-drag to pan. Double-click a point to move closer. W A S D to walk.';
+  }
+
   function enableControls(on) {
     for (const id of ['mode-orbit', 'mode-walk', 'reset', 'add-box', 'save-layers', 'export-layers', 'load-layers']) {
       $(id).disabled = !on;
     }
     $('load-layers').disabled = !on;
+    if (touchUI) $('mode-walk').disabled = true;
+    if (on && touchUI) $('mode-hint').textContent = orbitHint();
   }
 
   // ---------- session (planes and camera path) ----------

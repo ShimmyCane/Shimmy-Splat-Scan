@@ -1,9 +1,11 @@
 // F.2 browser test for web/viewer.html at iPhone sizes (file://).
 // Usage: node tests/run-viewer-phone-e2e.cjs <test-room.ply> <out_dir>
 //   test-room.ply : python3 tools/make_test_splat.py <file>
-// Checks, for an iPhone XR and an iPhone 8 profile (the same 375 x 667 screen as the iPhone SE, 3rd gen): the page fits the screen width with no sideways
-// scroll; the 3D view stops the browser zooming (touch-action: none); two quick touch taps on a
-// splat fly to it (emulated touch events, not a real phone); no page errors; no network requests.
+// Checks, for an iPhone XR and an iPhone 8 profile (the same 375 x 667 screen as the iPhone SE, 3rd gen):
+// the page fits the screen width with no sideways scroll; the 3D view stops the browser zooming
+// (touch-action: none); Walk is off and the hint says double-tap; two quick touch taps on a splat fly
+// to it (Playwright's touch input in Chromium's phone emulation, not a real phone); no page errors;
+// no network requests.
 // Screenshots go to out_dir for Jimmy to look at.
 const path = require('path');
 const fs = require('fs');
@@ -48,14 +50,19 @@ async function runDevice(browser, name) {
   const vw = page.viewportSize().width;
   const stageW = await page.evaluate(() => document.getElementById('stage').getBoundingClientRect().width);
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
-  check(stageW >= vw * 0.85, `${name}: the 3D view is ${Math.round(stageW)} px wide on a ${vw} px screen`,
+  // The page's panels keep about 10% padding on each side, so the 3D view is about 80% of the screen width.
+  check(stageW >= vw * 0.8, `${name}: the 3D view is ${Math.round(stageW)} px wide on a ${vw} px screen`,
     `${name}: the 3D view is only ${Math.round(stageW)} px on a ${vw} px screen`);
+  const walkOff = await page.evaluate(() => document.getElementById('mode-walk').disabled);
+  const touchHint = await page.evaluate(() => document.getElementById('mode-hint').textContent);
+  check(walkOff && touchHint.includes('Double-tap'), `${name}: Walk is off on a touch screen and the hint says double-tap`,
+    `${name}: walk disabled ${walkOff}, hint "${touchHint}"`);
   check(overflow <= 1, `${name}: no sideways scrolling`, `${name}: the page is ${overflow} px wider than the screen`);
   const touchAction = await page.evaluate(() => getComputedStyle(document.querySelector('#stage canvas')).touchAction);
   check(touchAction === 'none', `${name}: the 3D view stops the browser zooming (touch-action none)`,
     `${name}: touch-action is "${touchAction}"`);
 
-  // Two quick taps in the same spot fly to the splat (emulated touch events)
+  // Two quick taps in the same spot fly to the splat (real touch input, through Playwright's touchscreen)
   await page.evaluate(() => window.__viewer.setCameraPose(0, 1.6, 1.0, 0, 1.2, -1.5));
   await page.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))));
   const loc = page.locator('#stage canvas');
@@ -67,12 +74,8 @@ async function runDevice(browser, name) {
   let tries = 0;
   while (tries < 6) {
     tries++;
-    await page.evaluate(([x, y]) => {
-      const c = document.querySelector('#stage canvas');
-      for (let i = 0; i < 2; i++) {
-        c.dispatchEvent(new PointerEvent('pointerup', { pointerType: 'touch', isPrimary: true, clientX: x, clientY: y, bubbles: true }));
-      }
-    }, [mid.x, mid.y]);
+    await page.touchscreen.tap(mid.x, mid.y);
+    await page.touchscreen.tap(mid.x, mid.y);
     await page.waitForTimeout(1500);
     if ((await page.evaluate(() => window.__viewer.flights())) > flightsBefore) break;
   }
