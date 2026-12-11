@@ -481,7 +481,7 @@ Status 2026-12-11: built, and the browser test passes headless with the F.1 chec
 
 Decided 2026-12-11 (Jimmy): the viewer goes in the app, and the online viewer stays on GitHub Pages, because a phone may be slower.
 
-Status: built, not on a phone. (1) `ios/MakeScan/ViewerScreen.swift` shows `web/viewer.html` from the app's `WebBundle` folder, offline, from Home > View a scan. The CI workflow copies `web/` into `ios/WebBundle` before it builds (git-ignored). Compiles only if the CI build is green. (2) The online viewer is unchanged. The phone layout and touch hints are checked in emulation (`tests/run-viewer-phone-e2e.cjs`). The two-tap flight is built but cannot be timed in the sandbox.
+Status: the iOS build passed in CI on 2026-12-11 (run 48825515371), so the app compiles with the viewer. Whether the .ipa contains `WebBundle/viewer.html` is not checked from the sandbox: the artifact download host is blocked by the proxy. Built, not on a phone. (1) `ios/MakeScan/ViewerScreen.swift` shows `web/viewer.html` from the app's `WebBundle` folder, offline, from Home > View a scan. The CI workflow copies `web/` into `ios/WebBundle` before it builds (git-ignored). Compiles only if the CI build is green. (2) The online viewer is unchanged. The phone layout and touch hints are checked in emulation (`tests/run-viewer-phone-e2e.cjs`). The two-tap flight is built but cannot be timed in the sandbox.
 
 Not checked: any of this on a real iPhone. The WebView's file picker, its memory on a large .ply, and WebGL2 in the WebView are all unknown until Jimmy runs it.
 
