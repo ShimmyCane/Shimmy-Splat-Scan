@@ -126,17 +126,29 @@ These show coverage and tracking. They don't prove a measurement is accurate.
 
 Reordered in the v1.5 review: prove the data before building the trainer. Step letters match `todo.md`.
 
-Order of work: A and B in the sandbox, in parallel with C1a–C1d (its own PR), then C2, D, E, then F and G.
+Order of work: A, B and C are done. Then D.0 (printed cards), D.1–D.3 (drift), E and E.1 (cleanup), F.1–F.2 (viewer), G (done), H.1–H.2 (training in the page), I (future). Lettering was changed on 2026-12-11: printed cards are D.0 because D.1 depends on them, and splat cleanup is E.1 because it runs on a trained splat.
 
-- **A. Test data and checker:** synthetic session (with frame numbers stamped in the image) and `tools/check_session.py`.
-- **B. Laptop session loader:** zip or folder, MP4 reader, WebCodecs decode by index, frame selection, dataset writer. Tested headless on the synthetic session.
-- **C. Capture app (Swift):** C1a XcodeGen spec, C1b GitHub Actions build, C1c sideload guide, C1d hello-ARKit app; then C2 recorder (milestone 1a) and C3 live feedback (1b). Compiled in CI, installed by Jimmy with Sideloadly.
-- **D. First office capture**, checked with the session checker.
-- **E. Pipeline proof:** train the dataset in Brush by hand. Decides whether drift is a problem.
-- **F. Standalone viewer:** vendored splat renderer, orbit and walk. The first place results are opened (v1.6).
-- **G. Layers and export:** planes plus boxes, split, export.
-- **H. Training inside the page:** later.
-- **I. Future:** object and area capture, scale and dimensions against ±1 inch, LiDAR, E57.
+- **A. Test data and checker:** done. Synthetic session (frame numbers stamped in the image) and `tools/check_session.py`.
+- **B. Laptop session loader:** done. Zip or folder, MP4 reader, WebCodecs decode by index, frame selection, dataset writer. Tested headless.
+- **C. Capture app (Swift):** done. C1a XcodeGen spec, C1b GitHub Actions build, C1c sideload guide, C1d hello-ARKit app; C2 recorder (milestone 1a) and C3 live feedback (1b). Installed by Jimmy with Sideloadly.
+  - **C.1 Burst photo sessions (spec 1.7):** done.
+- **D. First office capture:** done, checked with the session checker.
+  - **D.0 Printed cards and walk alignment:** not yet. Needs refining before D.1 can use it. Tested on synthetic walks only.
+  - **D.1 Clean up drift from the alignments:** not yet. Uses the card alignments from D.0.
+  - **D.2 Clean up drift on the iPhone:** not yet.
+  - **D.3 Sync to Supabase over Wi-Fi (alternative to the file share):** not yet. Proposed, not approved. The privacy rule says sessions are never sent, so this needs Jimmy's approval first.
+- **E. Pipeline proof:** done. Brush run by hand; decides whether drift is a problem.
+  - **E.1 Splat cleanup:** not yet. The tool exists (`tools/splat_cull.py`) but has not run on a real trained splat.
+- **F. Standalone viewer:** built, tested headless. Vendored splat renderer, orbit and walk. The first place results are opened (v1.6).
+  - **F.1 Upgrade the viewer:** not yet. Pan, keyboard walk, and click to walk closer, as in modern viewers. Check a few modern versions first.
+  - **F.2 Access the viewer on the iPhone:** not yet. The first wording was "embed the viewer in the phone app"; the second was "access it on iPhone". Choose between embedding and opening it in the phone's browser.
+- **G. Layers and export:** built, tested headless. Planes plus boxes, split, export.
+- **H. Training inside the page:** not done.
+  - **H.1 Train inside the page:** not yet.
+  - **H.2 Upload the trained result back to the database:** not yet. Proposed, not approved. The privacy rule says splats and layers are never sent, so this needs Jimmy's approval first.
+- **I. Future:** not done. Object and area capture, scale and dimensions against ±1 inch, LiDAR, E57.
+
+Other open steps are in `todo.md` Part J (J1–J10): first CI run from this repo, GitHub Pages, photo sessions in `check_session.py`, the first real session, the cleanup default, the accuracy check with the scale sheet, scale correction in the normal flow, Windows setup for the tools, cleanup on a real splat, and refreshing the brief. `todo.md` also still shows C1c (sideload guide) and C3 (Jimmy's walk check) as open.
 
 ## Current state (2026-12-11)
 
@@ -191,3 +203,5 @@ Order of work: A and B in the sandbox, in parallel with C1a–C1d (its own PR), 
 - 2026-12-11: printed cards are a Letter PDF (3.0 in marker, 4.5 in card, a 4 in bar). Walks are aligned by the cards; sightings more than 50 degrees off a card's normal are left out.
 - 2026-12-11: notes go to the Architecture Supabase project (`makescan_notes`, insert only, approved by Jimmy). The Family project is not used.
 - 2026-12-11: splat cleanup has five rules, each reported. The thresholds are defaults for review.
+- 2026-12-11: milestones re-lettered. Status as reported by Jimmy: A, B, C, C.1, D, E, F base, G done. Printed cards (D.0), drift clean-up (D.1–D.2), splat cleanup (E.1) and viewer upgrades (F.1–F.2) not yet.
+- 2026-12-11 (proposed, not approved): D.3 (sync sessions to Supabase over Wi-Fi) and H.2 (upload trained results to the database). Both conflict with the privacy rule, which allows Supabase for notes only. Needs Jimmy's approval before any work.

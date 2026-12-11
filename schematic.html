@@ -236,16 +236,34 @@
   <ul class="clean">
     <li class="done"><span class="pill done">Done</span><strong>A. Test data and checker.</strong> Synthetic session and <code>tools/check_session.py</code>.</li>
     <li class="done"><span class="pill done">Done</span><strong>B. Laptop session loader.</strong> Zip or folder, MP4 reader, decode by index, frame selection, dataset writer. Headless tests.</li>
-    <li class="partial"><span class="pill partial">CI only</span><strong>C. Capture app (Swift).</strong> Compiled by GitHub Actions. Device checks C2 and C3 are Jimmy's.</li>
-    <li class="todo"><span class="pill todo">Not yet</span><strong>D. First office capture</strong>, checked with the session checker.</li>
-    <li class="partial"><span class="pill partial">Brush run</span><strong>E. Pipeline proof:</strong> Brush run on a test dataset. Decides whether drift is a problem. Not yet on a real room.</li>
-    <li class="done"><span class="pill done">Built</span><strong>F. Standalone viewer:</strong> orbit, walk (inside the room), saved views, layers. Tested headless.</li>
+    <li class="done"><span class="pill done">Done</span><strong>C. Capture app (Swift).</strong> Compiled by GitHub Actions, installed by Jimmy with Sideloadly.
+      <ul class="clean"><li class="done"><span class="pill done">Done</span><strong>C.1 Burst photo sessions (spec 1.7).</strong></li></ul>
+    </li>
+    <li class="done"><span class="pill done">Done</span><strong>D. First office capture</strong>, checked with the session checker.
+      <ul class="clean">
+        <li class="todo"><span class="pill todo">Not yet</span><strong>D.0 Printed cards and walk alignment.</strong> Needs refining before D.1 can use it. Tested on synthetic walks only.</li>
+        <li class="todo"><span class="pill todo">Not yet</span><strong>D.1 Clean up drift</strong> from the alignments in D.0.</li>
+        <li class="todo"><span class="pill todo">Not yet</span><strong>D.2 Clean up drift on the iPhone.</strong></li>
+        <li class="warn"><span class="pill warn">Needs approval</span><strong>D.3 Sync to Supabase over Wi-Fi</strong> (alternative to the file share). The privacy rule says sessions are never sent, so this needs Jimmy's approval first.</li>
+      </ul>
+    </li>
+    <li class="done"><span class="pill done">Done</span><strong>E. Pipeline proof:</strong> Brush run by hand. Decides whether drift is a problem.
+      <ul class="clean"><li class="todo"><span class="pill todo">Not yet</span><strong>E.1 Splat cleanup.</strong> The tool exists (<code>tools/splat_cull.py</code>) but has not run on a real trained splat.</li></ul>
+    </li>
+    <li class="done"><span class="pill done">Built</span><strong>F. Standalone viewer:</strong> orbit, walk (inside the room), saved views, layers. Tested headless.
+      <ul class="clean">
+        <li class="todo"><span class="pill todo">Not yet</span><strong>F.1 Upgrade the viewer:</strong> pan, keyboard walk, and click to walk closer, as in modern viewers. Check a few modern versions first.</li>
+        <li class="todo"><span class="pill todo">Not yet</span><strong>F.2 Access the viewer on the iPhone.</strong> Choose between embedding it in the phone app and opening it in the phone's browser.</li>
+      </ul>
+    </li>
     <li class="done"><span class="pill done">Built</span><strong>G. Layers and export:</strong> planes and boxes, split, export. Tested headless.</li>
-    <li class="partial"><span class="pill partial">Built</span><strong>Burst photo sessions (spec 1.7):</strong> phone and intake. Not yet tried from the phone.</li>
-    <li class="partial"><span class="pill partial">Built</span><strong>Printed cards and walk alignment:</strong> tested on synthetic walks only.</li>
-    <li class="partial"><span class="pill partial">Built</span><strong>Splat cleanup:</strong> five rules, tested on planted splats. Thresholds need a real scan.</li>
-    <li class="todo"><span class="pill todo">Later</span><strong>H. Training inside the page.</strong></li>
-    <li class="todo"><span class="pill todo">Future</span><strong>I.</strong> Object and area capture, scale and dimensions against ±1 inch, LiDAR, E57.</li>
+    <li class="todo"><span class="pill todo">Not done</span><strong>H. Training inside the page.</strong>
+      <ul class="clean">
+        <li class="todo"><span class="pill todo">Not yet</span><strong>H.1 Train inside the page.</strong></li>
+        <li class="warn"><span class="pill warn">Needs approval</span><strong>H.2 Upload the trained result back to the database.</strong> The privacy rule says splats and layers are never sent, so this needs Jimmy's approval first.</li>
+      </ul>
+    </li>
+    <li class="todo"><span class="pill todo">Not done</span><strong>I. Future:</strong> object and area capture, scale and dimensions against ±1 inch, LiDAR, E57.</li>
   </ul>
 </section>
 
@@ -305,6 +323,8 @@
       <tr><td>2026-12-11</td><td>Printed cards are a Letter PDF (3.0 in marker, 4.5 in card, a 4 in bar). Sightings more than 50° off a card's normal are left out of the alignment.</td></tr>
       <tr><td>2026-12-11</td><td>Notes go to the Architecture Supabase project (<code>makescan_notes</code>, insert only, approved by Jimmy). The Family project is not used.</td></tr>
       <tr><td>2026-12-11</td><td>Splat cleanup has five rules, each reported. The thresholds are defaults for review.</td></tr>
+      <tr><td>2026-12-11</td><td>Milestones re-lettered. Printed cards are D.0 (before D.1, which uses them); splat cleanup is E.1.</td></tr>
+      <tr><td>2026-12-11 (proposed)</td><td>D.3 (sync sessions to Supabase over Wi-Fi) and H.2 (upload trained results). Both conflict with the privacy rule, which allows Supabase for notes only. Not approved; needs Jimmy's approval.</td></tr>
     </tbody>
   </table>
 </section>
